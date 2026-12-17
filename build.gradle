@@ -2,6 +2,7 @@ plugins {
 	id 'java'
 	id 'org.springframework.boot' version '4.2.0'
 	id 'io.spring.dependency-management' version '1.1.7'
+	id 'checkstyle'
 }
 
 group = 'com.wheather'
@@ -19,8 +20,13 @@ repositories {
 
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-restclient'
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0'
+
 	compileOnly 'org.projectlombok:lombok'
 	annotationProcessor 'org.projectlombok:lombok'
+
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
 	testCompileOnly 'org.projectlombok:lombok'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
@@ -30,3 +36,16 @@ dependencies {
 tasks.named('test') {
 	useJUnitPlatform()
 }
+
+/**
+ * Best for enforcing team formatting & style
+ * You can find the commands under verification
+ * S
+ */
+checkstyle {
+	toolVersion = '10.24.0' // Use your preferred Checkstyle version
+	configFile = file("${rootDir}/config/checkstyle/checkstyle.xml") // Optional custom path
+	ignoreFailures = false // Set to true if you only want warnings without failing the build
+	maxWarnings = 0
+}
+
