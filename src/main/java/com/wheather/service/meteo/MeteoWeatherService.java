@@ -1,12 +1,15 @@
 package com.wheather.service.meteo;
 
-
 import com.wheather.dto.meteo.OpenMeteoResponse;
 import com.wheather.dto.wbgt.WbgtParameter;
 import com.wheather.service.wbgt.GeoLocatie;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
+/**
+ * info:
+ * https://open-meteo.com/
+ */
 @Service
 public class MeteoWeatherService {
 
@@ -18,8 +21,6 @@ public class MeteoWeatherService {
     }
 
     public WbgtParameter getWbgtParameters(GeoLocatie geoLocatie) {
-
-
 
         // 1. API aanroepen voor Diepenbeek (Lat: 50.91, Lon: 5.42)
         OpenMeteoResponse response = this.restClient.get()
