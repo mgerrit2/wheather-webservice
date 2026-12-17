@@ -1,0 +1,57 @@
+{
+  "v": 11,
+  "name": "wheather-info",
+  "folders": [
+    {
+      "v": 11,
+      "name": "WBGT",
+      "folders": [],
+      "requests": [
+        {
+          "v": "17",
+          "name": "Calculate WBGT",
+          "method": "POST",
+          "endpoint": "<<connection-string>>/api/v1/wbgt/calculate",
+          "params": [],
+          "headers": [
+            {
+              "key": "X-Client-Cert-DN",
+              "value": "<<X-Client-Cert-DN>>",
+              "active": true,
+              "description": ""
+            }
+          ],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "<<bearerToken>>",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"city\": \"balen\",\n  \"met_zon\": false\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        }
+      ],
+      "auth": {
+        "authType": "none",
+        "authActive": true
+      },
+      "headers": [],
+      "variables": [],
+      "description": ""
+    }
+  ],
+  "requests": [],
+  "auth": {
+    "authType": "none",
+    "authActive": true
+  },
+  "headers": [],
+  "variables": [],
+  "description": ""
+}
