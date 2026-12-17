@@ -3,6 +3,7 @@ plugins {
 	id 'org.springframework.boot' version '4.2.0'
 	id 'io.spring.dependency-management' version '1.1.7'
 	id 'checkstyle'
+	id 'com.github.spotbugs' version '6.5.15'
 }
 
 group = 'com.wheather'
@@ -50,3 +51,32 @@ checkstyle {
 	maxWarnings = 0
 }
 
+spotbugs {
+	toolVersion = '4.10.5'
+	ignoreFailures = false
+	effort = 'max' // min, default, or max
+	reportLevel = 'medium' // low, medium, or high
+}
+
+spotbugsMain {
+	ignoreFailures = true
+}
+
+spotbugsMain {
+	ignoreFailures = false // change to true only if you intentionally want warnings without failing
+	reports {
+		html {
+			required = true
+			outputLocation = layout.buildDirectory.file('reports/spotbugs/main.html')
+		}
+	}
+}
+
+spotbugsTest {
+	reports {
+		html {
+			required = true
+			outputLocation = layout.buildDirectory.file('reports/spotbugs/test.html')
+		}
+	}
+}
