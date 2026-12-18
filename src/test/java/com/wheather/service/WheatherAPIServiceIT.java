@@ -3,6 +3,7 @@ package com.wheather.service;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.wheather.dto.wbgt.WbgtParameter;
+import com.wheather.dto.wbgt.WbgtParameterDTO;
 import com.wheather.service.wbgt.GeoLocatie;
 import com.wheather.service.wheatherapi.WheatherAPIService;
 import org.junit.jupiter.api.Test;
@@ -33,7 +34,8 @@ class WheatherAPIServiceIT {
 
     @Test
     void getWbgtParameters_liveCall_whenImplemented() {
-        var result = service.getcurrentWheatherData("Diepenbeek");
+
+        var result = service.getcurrentWheatherData(new WbgtParameterDTO("Diepenbeek",false));
 
         assertThat(result).isNull();
     }
