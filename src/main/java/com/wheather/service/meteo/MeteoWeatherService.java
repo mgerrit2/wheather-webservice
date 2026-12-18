@@ -11,7 +11,7 @@ import org.springframework.web.client.RestClient;
  * https://open-meteo.com/
  */
 @Service
-public class MeteoWeatherService {
+public class MeteoWeatherService  {
 
     private final RestClient restClient;
 

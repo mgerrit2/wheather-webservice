@@ -2,6 +2,7 @@ package com.wheather.dto.wbgt;
 
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -12,6 +13,8 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
 
 @Builder
 @Jacksonized
@@ -37,10 +40,36 @@ public record WbgtParameterDTO(
                 example = "true"
         )
         @NotNull(message = "Zon-indicator is verplicht")
-        boolean met_zon
+        boolean met_zon,
+
+        @Schema(
+                description = "Optional start timestamp (defaults to 17 days before endDate).",
+                format = "date-time",
+                nullable = true,
+                requiredMode = Schema.RequiredMode.NOT_REQUIRED,
+                example = "2026-12-01T00:00:00+01:00"
+        )
+        OffsetDateTime begindate,
+
+
+        @Schema(
+                description = "Optional end timestamp (defaults to current time).",
+                format = "date-time",
+                nullable = true,
+                requiredMode = Schema.RequiredMode.NOT_REQUIRED,
+                example = "2026-12-18T13:03:00+01:00"
+        )
+        OffsetDateTime endDate
+
 ) implements Serializable {
+
+        public WbgtParameterDTO(String city, boolean met_zon) {
+                this(city, met_zon, null, null);
+        }
+
         @Serial
         private static final long serialVersionUID = 1L;
+
 
         /**
          * Genereert een multi-line string-representatie van het token object via reflectie.

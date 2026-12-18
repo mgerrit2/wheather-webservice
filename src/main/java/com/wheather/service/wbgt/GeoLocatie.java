@@ -2,6 +2,8 @@ package com.wheather.service.wbgt;
 
 import lombok.Getter;
 
+import java.time.LocalDate;
+
 @Getter
 public enum GeoLocatie {
 
