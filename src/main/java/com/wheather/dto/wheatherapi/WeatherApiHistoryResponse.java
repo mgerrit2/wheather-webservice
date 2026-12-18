@@ -2,17 +2,39 @@ package com.wheather.dto.wheatherapi;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.List;
 
+/**
+ * Response DTO representing current weather conditions returned by WeatherAPI's
+ * {@code /v1/current.json} endpoint.
+ *
+ * <p>Unknown JSON properties are ignored during deserialization to remain
+ * forward-compatible with future API additions.
+ *
+ * @param location geographic and timezone metadata for the queried location
+ * @param current  current weather observations and derived meteorological metrics
+ */
 @JsonIgnoreProperties(ignoreUnknown = true)
+@Schema(
+        name = "CurrentWeatherResponse",
+        description = "Current weather response payload from WeatherAPI /v1/current.json"
+)
 public record WeatherApiHistoryResponse(
+        @Schema(description = "Geographic, administrative, and local time metadata for the queried location")
         Location location,
+
+        @Schema(description = "Current weather observations and derived meteorological metrics")
         Forecast forecast
 ) {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Location(
+            @Schema(description = "City or place name", example = "London")
             String name,
+
+            @Schema(description = "Country name", example = "United Kingdom")
             String region,
             String country,
             double lat,

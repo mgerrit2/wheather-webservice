@@ -24,25 +24,6 @@ public class WheatherAPIService implements WheatherAPInterface {
     }
 
 
-    @Override
-    public CurrentWeatherResponse getWbgtParameters(GeoLocatie geoLocatie) {
-
-        CurrentWeatherResponse response = this.restClient.get()
-                .uri(uriBuilder -> uriBuilder
-                        .path("/current.json")
-                        .queryParam("key",WEATHERAPI_KEY)
-                        .queryParam("q", "London")
-                        .build())
-                .retrieve()
-                .body(CurrentWeatherResponse.class);
-
-
-
-        var current = response;
-
-        return response;
-    }
-
     public CurrentWeatherResponse  getcurrentWheatherData(WbgtParameterDTO wbgtParameter) {
         return this.restClient.get()
                 .uri(uriBuilder -> uriBuilder
