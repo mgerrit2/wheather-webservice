@@ -3,6 +3,8 @@ package com.wheather.controller.wbgt;
 
 import com.wheather.dto.wbgt.WbgtParameterDTO;
 import com.wheather.dto.wbgt.WbgtResonse;
+import com.wheather.interfaceimpl.WbgtServiceInterface;
+import com.wheather.response.exception.WeatherNotFoundException;
 import com.wheather.service.wbgt.WbgtService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -29,7 +31,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/v1/wbgt")
 public class WbgtController {
 
-    private final WbgtService wbgtService;
+    private final WbgtServiceInterface wbgtService;
 
 
     /**
@@ -73,7 +75,10 @@ public class WbgtController {
             @RequestBody
             WbgtParameterDTO wbgtParameter){
 
-        return wbgtService.calculate(wbgtParameter);
+        return wbgtService.getWbgtData(wbgtParameter)
+                .orElseThrow(() -> new WeatherNotFoundException(
+                "Geen weergegevens gevonden voor stad: " + wbgtParameter.city()
+        ));
 
     }
 

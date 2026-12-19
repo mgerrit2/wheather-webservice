@@ -10,6 +10,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
+import java.util.Optional;
+
 @Log4j2
 @Service
 public class WheatherAPIService implements WheatherAPInterface {
@@ -24,15 +26,25 @@ public class WheatherAPIService implements WheatherAPInterface {
     }
 
 
-    public CurrentWeatherResponse  getcurrentWheatherData(WbgtParameterDTO wbgtParameter) {
-        return this.restClient.get()
+    public Optional<CurrentWeatherResponse> getcurrentWheatherData(WbgtParameterDTO wbgtParameter) {
+
+        if (wbgtParameter == null || wbgtParameter.city() == null || wbgtParameter.city().isBlank()) {
+            throw new IllegalArgumentException("Stad (city) mag niet leeg zijn");
+        }
+        if (WEATHERAPI_KEY == null || WEATHERAPI_KEY.isBlank()) {
+            throw new IllegalStateException("WEATHERAPI_KEY is niet ingesteld");
+        }
+
+        CurrentWeatherResponse response = this.restClient.get()
                 .uri(uriBuilder -> uriBuilder
                         .path("/current.json")
-                        .queryParam("key",WEATHERAPI_KEY)
+                        .queryParam("key", WEATHERAPI_KEY)
                         .queryParam("q", wbgtParameter.city())
                         .build())
                 .retrieve()
                 .body(CurrentWeatherResponse.class);
+
+        return Optional.ofNullable(response);
     }
 
 }

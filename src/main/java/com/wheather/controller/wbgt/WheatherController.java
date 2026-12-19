@@ -1,9 +1,10 @@
 package com.wheather.controller.wbgt;
 
 import com.wheather.dto.wbgt.WbgtParameterDTO;
-import com.wheather.dto.wbgt.WbgtResonse;
+
 import com.wheather.dto.wheatherapi.CurrentWeatherResponse;
 import com.wheather.interfaceimpl.WheatherAPInterface;
+import com.wheather.response.exception.WeatherNotFoundException;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -29,7 +30,10 @@ public class WheatherController {
             @RequestBody
             WbgtParameterDTO wbgtParameter){
 
-        return wheatherAPInterface.getcurrentWheatherData(wbgtParameter);
-
+        return wheatherAPInterface.getcurrentWheatherData(wbgtParameter)
+                .orElseThrow(() -> new WeatherNotFoundException(
+                        "Geen weergegevens gevonden voor stad: " + wbgtParameter.city()
+                ));
     }
+
 }
