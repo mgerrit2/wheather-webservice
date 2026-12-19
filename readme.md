@@ -8,6 +8,9 @@ It seems when I
 
 [open-meteo](https://open-meteo.com/)
 
+## Math
+[WBGT berekeningen](https://werk.belgie.be/nl/themas/welzijn-op-het-werk/omgevingsfactoren-en-fysische-agentia/thermische-omgevingsfactoren/hoe#toc_heading_1)
+
 
 ### Links
 - [Swagger localhost](http://localhost:8080/swagger-ui/index.html)
