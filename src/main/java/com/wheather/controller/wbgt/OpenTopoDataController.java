@@ -30,14 +30,39 @@ public class OpenTopoDataController {
      *
      * Example: {@code GET /api/elevation?lat=50.904&lon=5.420}
      */
+
     @Operation(summary = "Get ground elevation", description = "Returns elevation in meters for WGS84 coordinates.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Elevation retrieved",
                     content = @Content(schema = @Schema(implementation = ElevationResponse.class))),
-            @ApiResponse(responseCode = "400", description = "Invalid coordinates",
-                    content = @Content(schema = @Schema(implementation = ProblemDetail.class))),
+            @ApiResponse(
+                    responseCode = "4XX", // Catches 400, 401, 403, 404, etc.
+                    description = "Client Error (e.g., Bad Request, Unauthorized, Not Found, Validation)",
+                    content = @Content(
+                            schema = @Schema(implementation = ProblemDetail.class)
+                    )
+            ),
+            @ApiResponse(
+                    responseCode = "500",
+                    description = "Internal Server Error",
+                    content = @Content(
+                            schema = @Schema(
+                                    implementation = ProblemDetail.class
+                            )
+                    )
+            ),
             @ApiResponse(responseCode = "502", description = "Upstream elevation service error",
-                    content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
+                    content = @Content(schema = @Schema(implementation = ProblemDetail.class))),
+            @ApiResponse(
+                    responseCode = "default",
+                    description = "Unexpected Error",
+                    content = @Content(
+                            schema = @Schema(
+                                    implementation = ProblemDetail.class
+                            )
+                    )
+            )
+
     })
     @GetMapping
     public ResponseEntity<ElevationResponse> getElevation(

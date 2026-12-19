@@ -65,8 +65,16 @@ public class WbgtController {
                     schema = @Schema(implementation = ProblemDetail.class)
             )
     )
+    @ApiResponse(responseCode = "502", description = "Upstream elevation service error",
+            content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
     @ApiResponse(
-            responseCode = "default"
+            responseCode = "default",
+            description = "Unexpected Error",
+            content = @Content(
+                    schema = @Schema(
+                            implementation = ProblemDetail.class
+                    )
+            )
     )
     @PostMapping(value = "/calculate", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.OK)

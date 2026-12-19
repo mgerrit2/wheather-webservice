@@ -52,6 +52,12 @@ public class WheatherController {
                                     )
                             )
                     ),
+                    @ApiResponse(responseCode = "502", description = "Upstream elevation service error",
+                            content = @Content(
+                                    schema = @Schema(implementation = ProblemDetail.class
+                                    )
+                            )
+                    ),
                     @ApiResponse(
                             responseCode = "default",
                             description = "Unexpected Error",
