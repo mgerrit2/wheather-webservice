@@ -3,6 +3,7 @@ package com.wheather.service;
 import com.wheather.dto.wbgt.WbgtParameterDTO;
 import com.wheather.service.wbgt.WbgtServiceWheatherAPI;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -25,7 +26,9 @@ class WbgtServiceWheatherAPISpringBootTest {
         registry.add("WEATHERAPI_KEY", () ->
                 (envKey == null || envKey.isBlank()) ? "test-weatherapi-key" : envKey);
     }
+
     @Test
+    @Disabled("Live WeatherAPI call requires a valid external API key and network access")
     void getCurrentWeatherData_liveCall_returnsDiepenbeekData() {
         String envKey = System.getenv("WEATHERAPI_KEY");
         assumeTrue(envKey != null && !envKey.isBlank(),
