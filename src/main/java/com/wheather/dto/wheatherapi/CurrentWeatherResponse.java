@@ -96,7 +96,7 @@ public record CurrentWeatherResponse(
      * @param chanceOfRain     probability of rain as a percentage (0–100)
      * @param willItSnow       snow indicator ({@code 1} if snow is expected, {@code 0} otherwise)
      * @param chanceOfSnow     probability of snow as a percentage (0–100)
-     * @param wetbulbC         wet-bulb temperature in degrees Celsius
+     * @param wetbulbC         wet-bulb temperature in degrees Celsius(vochttemperatuur)
      * @param wetbulbF         wet-bulb temperature in degrees Fahrenheit
      * @param shortRad         shortwave solar radiation (W/m²)
      * @param diffRad          diffuse solar radiation (W/m²)
@@ -214,7 +214,7 @@ public record CurrentWeatherResponse(
             @Schema(description = "Probability of snow percentage", minimum = "0", maximum = "100", example = "0")
             @JsonProperty("chance_of_snow") int chanceOfSnow,
 
-            @Schema(description = "Wet-bulb temperature in degrees Celsius", example = "8.7")
+            @Schema(description = "  wet-bulb temperature in degrees Celsius(vochttemperatuur)", example = "8.7")
             @JsonProperty("wetbulb_c") double wetbulbC,
 
             @Schema(description = "Wet-bulb temperature in degrees Fahrenheit", example = "47.7")
