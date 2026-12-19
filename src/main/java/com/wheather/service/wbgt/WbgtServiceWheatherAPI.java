@@ -55,7 +55,7 @@ public class WbgtServiceWheatherAPI implements WbgtServiceInterface {
 
         if(wbgtParameter.metZon()){
 
-            double bolTemperatuur = Utility.berekenBolTemperatuur(
+            double bolTemperatuur = Utility.calculateGlobeTemperature(
                     luchtTemperatuur,
                     vochtTemperatuur,
                     current.map(CurrentWeatherResponse.CurrentDto::windKph).orElse(0.0),
