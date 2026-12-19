@@ -2,7 +2,7 @@ package com.wheather.utility;
 
 import java.time.ZonedDateTime;
 
-public class Utility {
+public final class Utility {
 
     private Utility() {
         throw new UnsupportedOperationException("Utility class");
@@ -13,20 +13,26 @@ public class Utility {
     }
 
     /**
-     * Benadert de natteboltemperatuur (in graden Celsius) met de empirische formule
-     * van Stull op basis van luchttemperatuur en relatieve luchtvochtigheid.
+     * Approximates the wet-bulb temperature (in degrees Celsius) using Stull's
+     * empirical formula based on air temperature and relative humidity.
      *
-     * <p>Let op: de formule van Stull benadert in de eerste plaats een
-     * psychrometrische natteboltemperatuur en houdt geen rekening met straling,
-     * windsnelheid of afwijkende luchtdruk. Voor fysieke consistentie wordt
-     * {@code rh} begrensd tot {@code [1.0, 100.0]} en wordt de uitkomst afgetopt
-     * op {@code t}.
+     * Wet-bulb temperature is the lowest temperature that air can reach through the
+     * evaporation of water under current conditions. Because evaporation absorbs
+     * heat, it combines air temperature and humidity to show how well water—and
+     * human sweat—can cool down.
      *
-     * @param t  droge luchttemperatuur in graden Celsius
-     * @param rh relatieve luchtvochtigheid in procenten (verwacht bereik 0–100)
-     * @return benaderde natteboltemperatuur in graden Celsius, niet hoger dan {@code t}
+     * <p>Note: Stull's formula primarily approximates a psychometric wet-bulb
+     * temperature and does not account for radiation, wind speed, or non-standard
+     * barometric pressure. For physical consistency, {@code rh} is clamped to
+     * {@code [1.0, 100.0]} and the result is capped at {@code t}.
+     *
+     * @param t  dry-bulb air temperature in degrees Celsius
+     * @param rh relative humidity in percent (expected range 0–100)
+     * @return approximated wet-bulb temperature in degrees Celsius, not exceeding {@code t}
+     * @see <a href="https://journals.ametsoc.org/view/journals/apme/50/11/jamc-d-11-0143.1.xml">Stull (2011)</a>
+     * @see <a href="https://www.omnicalculator.com/physics/wet-bulb">Wet Bulb Calculator</a>
      */
-    public static double berekenNatuurlijkeVochtTemperatuur(double t, double rh) {
+    public static double wetbulbTemperature(double t, double rh) {
         double clampedRh = Math.clamp(rh, 1.0, 100.0);
         double twb = t * Math.atan(0.151977 * Math.sqrt(clampedRh + 8.313659))
                 + Math.atan(t + clampedRh)
@@ -37,23 +43,21 @@ public class Utility {
     }
 
 
-
-    // ... existing berekenNatuurlijkeVochtTemperatuur ...
-
     /**
-     * Benadert de zwarte-boltemperatuur (Globe Temperature Tg in °C) volgens het
-     * fysische energiebalansmodel van Liljegren et al. (2008).
+     * Approximates the black-globe temperature (Globe Temperature Tg in °C)
+     * according to the physical energy-balance model of Liljegren et al. (2008).
      *
-     * @param tempC         droge luchttemperatuur in °C
-     * @param rh            relatieve luchtvochtigheid in % (0–100)
-     * @param windKph       windsnelheid in km/u (op 10m hoogte; wordt omgerekend naar 2m)
-     * @param cloudPercent  bewolkingsgraad in % (0–100)
-     * @param latitude      breedtegraad van de locatie
-     * @param longitude     lengtegraad van de locatie
-     * @param dateTime      lokale datum en tijd (voor zonnestand)
-     * @return benaderde zwarte-boltemperatuur (Tg) in °C
+     * @param tempC        dry-bulb air temperature in °C
+     * @param rh           relative humidity in % (0–100)
+     * @param windKph      wind speed in km/h (at 10 m height; converted to 2 m)
+     * @param cloudPercent cloud cover in % (0–100)
+     * @param latitude     location latitude
+     * @param longitude    location longitude
+     * @param dateTime     local date and time (for solar position)
+     * @return approximated black-globe temperature (Tg) in °C
+     * @see <a href="https://journals.ametsoc.org/view/journals/apme/50/11/jamc-d-11-0143.1.xml">Stull (2011) — wet-bulb temperature (for berekenNatuurlijkeVochtTemperatuur)</a>
      */
-    public static double berekenBolTemperatuur(
+    public static double calculateGlobeTemperature(
             double tempC,
             double rh,
             double windKph,
@@ -138,10 +142,16 @@ public class Utility {
         return tgK - 273.15;
     }
 
+
     /**
-     * Berekent de zonnehoogte (in graden boven de horizon) op basis van locatie en tijdstip.
+     * Berekent de geometrische zonnehoogte (in graden boven de horizon) op basis van locatie en tijdstip.
+     *
+     * @param lat      breedtegraad in graden (WGS84, bereik -90 tot 90)
+     * @param lon      lengtegraad in graden (WGS84, bereik -180 tot 180; oost is positief)
+     * @param dateTime datum en tijd inclusief tijdzone
+     * @return zonnehoogte in graden boven de horizon (negatief indien onder de horizon)
      */
-    private static double berekenZonneHoogte(double lat, double lon, ZonedDateTime dateTime) {
+    public static double berekenZonneHoogte(double lat, double lon, ZonedDateTime dateTime) {
         ZonedDateTime utc = dateTime.withZoneSameInstant(java.time.ZoneOffset.UTC);
         int dayOfYear = utc.getDayOfYear();
         double fractionalHour = utc.getHour() + utc.getMinute() / 60.0 + utc.getSecond() / 3600.0;
