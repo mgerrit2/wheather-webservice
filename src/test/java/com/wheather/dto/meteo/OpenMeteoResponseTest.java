@@ -1,7 +1,5 @@
 package com.wheather.dto.meteo;
 
-import com.wheather.dto.meteo.CurrentData;
-import com.wheather.dto.meteo.OpenMeteoResponse;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.ObjectMapper;
 

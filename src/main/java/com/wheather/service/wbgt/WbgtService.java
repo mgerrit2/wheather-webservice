@@ -20,6 +20,8 @@ import org.springframework.stereotype.Service;
 @Service
 public class WbgtService {
 
+    private static final String FLAG_COLOR_BLACK = "black";
+
     private final MeteoWeatherService meteoWeatherService;
 
     /**
@@ -44,7 +46,7 @@ public class WbgtService {
 
         double resultCalculation;
 
-        if(wbgtParameter.met_zon()){
+        if(wbgtParameter.metZon()){
             resultCalculation = (0.7 * result.vocht_temperatuur())
                                 + (0.2 * result.bol_temperatuur())
                                 + (0.1 * result.lucht_temperatuur());
@@ -116,7 +118,7 @@ public class WbgtService {
                             Heavy Work:Halt non-essential operations
                             """)
                     .risk_assessment("Severe Threat")
-                    .flag_color("black")
+                    .flag_color(FLAG_COLOR_BLACK)
                     .Operational_Action_Plan("""
                        Restrict strenuous activity to 1 hour maximum. 
                        All unacclimatized activities must cease entirely.ust cease entirely.
@@ -129,7 +131,7 @@ public class WbgtService {
                             Cancel all outdoor physical tasks and sports.
                             """)
                     .risk_assessment("Extreme Threat")
-                    .flag_color("black")
+                    .flag_color(FLAG_COLOR_BLACK)
                     .Operational_Action_Plan("""
                        Cancel all outdoor physical tasks and sports.
                             """)
@@ -141,7 +143,7 @@ public class WbgtService {
                 .temperature(resultCalculation)
                 .type_of_work("Cancel all outdoor physical tasks and sports.")
                 .risk_assessment("Extreme Threat")
-                .flag_color("black")
+                .flag_color(FLAG_COLOR_BLACK)
                 .Operational_Action_Plan("Cancel all outdoor physical tasks and sports.")
                 .build();
 

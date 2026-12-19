@@ -1,4 +1,4 @@
-package com.wheather.service;
+package com.wheather.service.mocking;
 
 import com.wheather.dto.wbgt.WbgtParameter;
 import com.wheather.service.meteo.MeteoWeatherService;

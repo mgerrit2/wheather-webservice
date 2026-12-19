@@ -1,8 +1,8 @@
 package com.wheather.dto.wbgt;
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -13,7 +13,6 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.time.LocalDate;
 import java.time.OffsetDateTime;
 
 @Builder
@@ -40,7 +39,8 @@ public record WbgtParameterDTO(
                 example = "true"
         )
         @NotNull(message = "Zon-indicator is verplicht")
-        boolean met_zon,
+        @JsonProperty("met_zon")
+        boolean metZon,
 
         @Schema(
                 description = "Optional start timestamp (defaults to 17 days before endDate).",
@@ -63,8 +63,8 @@ public record WbgtParameterDTO(
 
 ) implements Serializable {
 
-        public WbgtParameterDTO(String city, boolean met_zon) {
-                this(city, met_zon, null, null);
+        public WbgtParameterDTO(String city, boolean metZon) {
+                this(city, metZon, null, null);
         }
 
         @Serial

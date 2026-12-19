@@ -1,4 +1,4 @@
-package com.wheather.service;
+package com.wheather.service.restclient;
 
 import com.wheather.service.opentopodata.OpenTopoDataAPIService;
 import org.junit.jupiter.api.Test;

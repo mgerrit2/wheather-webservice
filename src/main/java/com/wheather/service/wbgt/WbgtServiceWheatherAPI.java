@@ -11,6 +11,7 @@ import lombok.extern.log4j.Log4j2;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 
+import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.Optional;
 
@@ -22,6 +23,8 @@ public class WbgtServiceWheatherAPI implements WbgtServiceInterface {
 
     private final WheatherAPInterface wheatherAPI;
 
+    private static final  String FLAG_COLOR_BLACK = "black";
+
     @Override
     public Optional<WbgtResonse> getWbgtData(WbgtParameterDTO wbgtParameter) {
 
@@ -32,32 +35,36 @@ public class WbgtServiceWheatherAPI implements WbgtServiceInterface {
 
         var result = wheatherAPI.getcurrentWheatherData(wbgtParameter);
 
+        if (result.isEmpty()) {
+            return Optional.empty();
+        }
+
+
+        var current = result.map(CurrentWeatherResponse::current);
+        var location = result.map(CurrentWeatherResponse::location);
 
         double resultCalculation;
 
-        double vochtTemperatuur =  result.map(CurrentWeatherResponse::current)
+        double vochtTemperatuur =  current
                 .map(CurrentWeatherResponse.CurrentDto::wetbulbC)
                 .orElse(0.0);
 
-        double luchtTemperatuur =  result.map(CurrentWeatherResponse::current)
+        double luchtTemperatuur =  current
                 .map(CurrentWeatherResponse.CurrentDto::tempC)
                 .orElse(0.0);
 
-        if(wbgtParameter.met_zon()){
+        if(wbgtParameter.metZon()){
+
             double bolTemperatuur = Utility.berekenBolTemperatuur(
                     luchtTemperatuur,
                     vochtTemperatuur,
-                    result.map(CurrentWeatherResponse::current)
-                            .map(CurrentWeatherResponse.CurrentDto::windKph).orElse(0.0),
-                    result.map(CurrentWeatherResponse::current)
-                            .map(CurrentWeatherResponse.CurrentDto::cloud)
+                    current.map(CurrentWeatherResponse.CurrentDto::windKph).orElse(0.0),
+                    current.map(CurrentWeatherResponse.CurrentDto::cloud)
                             .map(Integer::doubleValue)
                             .orElse(0.0),
-                    result.map(CurrentWeatherResponse::location)
-                            .map(CurrentWeatherResponse.LocationDto::lat).orElse(0.0),
-                    result.map(CurrentWeatherResponse::location)
-                            .map(CurrentWeatherResponse.LocationDto::lon).orElse(0.0),
-                    ZonedDateTime.now()
+                    location.map(CurrentWeatherResponse.LocationDto::lat).orElse(0.0),
+                    location.map(CurrentWeatherResponse.LocationDto::lon).orElse(0.0),
+                    ZonedDateTime.now(ZoneId.of(location.map(CurrentWeatherResponse.LocationDto::tzId).orElse("UTC")))
             );
 
             resultCalculation = (0.7 * vochtTemperatuur)
@@ -68,7 +75,7 @@ public class WbgtServiceWheatherAPI implements WbgtServiceInterface {
                     + (0.3 * luchtTemperatuur);
         }
 
-        String city = result.map(e->e.location()).map(e->e.name()).orElse("");
+        String city = result.map(CurrentWeatherResponse::location).map(CurrentWeatherResponse.LocationDto::name).orElse("");
 
         log.debug("Calculated thermal index for [{}] - Value: {}°C", city, resultCalculation);
 
@@ -133,7 +140,7 @@ public class WbgtServiceWheatherAPI implements WbgtServiceInterface {
                             Heavy Work:Halt non-essential operations
                             """)
                     .risk_assessment("Severe Threat")
-                    .flag_color("black")
+                    .flag_color(FLAG_COLOR_BLACK)
                     .Operational_Action_Plan("""
                        Restrict strenuous activity to 1 hour maximum. 
                        All unacclimatized activities must cease entirely.ust cease entirely.
@@ -146,7 +153,7 @@ public class WbgtServiceWheatherAPI implements WbgtServiceInterface {
                             Cancel all outdoor physical tasks and sports.
                             """)
                     .risk_assessment("Extreme Threat")
-                    .flag_color("black")
+                    .flag_color(FLAG_COLOR_BLACK)
                     .Operational_Action_Plan("""
                        Cancel all outdoor physical tasks and sports.
                             """)
@@ -158,7 +165,7 @@ public class WbgtServiceWheatherAPI implements WbgtServiceInterface {
                 .temperature(resultCalculation)
                 .type_of_work("Cancel all outdoor physical tasks and sports.")
                 .risk_assessment("Extreme Threat")
-                .flag_color("black")
+                .flag_color(FLAG_COLOR_BLACK)
                 .Operational_Action_Plan("Cancel all outdoor physical tasks and sports.")
                 .build());
     }

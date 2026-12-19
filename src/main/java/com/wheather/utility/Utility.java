@@ -4,6 +4,10 @@ import java.time.ZonedDateTime;
 
 public class Utility {
 
+    private Utility() {
+        throw new UnsupportedOperationException("Utility class");
+    }
+
     public static double round(double value) {
         return Math.round(value * 100.0) / 100.0;
     }
@@ -23,7 +27,7 @@ public class Utility {
      * @return benaderde natteboltemperatuur in graden Celsius, niet hoger dan {@code t}
      */
     public static double berekenNatuurlijkeVochtTemperatuur(double t, double rh) {
-        double clampedRh = Math.max(1.0, Math.min(100.0, rh));
+        double clampedRh = Math.clamp(rh, 1.0, 100.0);
         double twb = t * Math.atan(0.151977 * Math.sqrt(clampedRh + 8.313659))
                 + Math.atan(t + clampedRh)
                 - Math.atan(clampedRh - 1.676331)
@@ -59,8 +63,8 @@ public class Utility {
             ZonedDateTime dateTime) {
 
         double tempK = tempC + 273.15;
-        double clampedRh = Math.max(1.0, Math.min(100.0, rh));
-        double clampedCloud = Math.max(0.0, Math.min(100.0, cloudPercent));
+        double clampedRh = Math.clamp(rh, 1.0, 100.0);
+        double clampedCloud = Math.clamp(cloudPercent, 0.0, 100.0);
 
         // 1. Zonnestand & inkomende zonnestraling (W/m²) schatten
         double solarAltitudeDeg = berekenZonneHoogte(latitude, longitude, dateTime);
@@ -170,7 +174,7 @@ public class Utility {
         double sinAltitude = Math.sin(latRad) * Math.sin(decl)
                 + Math.cos(latRad) * Math.cos(decl) * Math.cos(haRad);
 
-        return Math.toDegrees(Math.asin(Math.max(-1.0, Math.min(1.0, sinAltitude))));
+        return Math.toDegrees(Math.asin(Math.clamp(sinAltitude, -1.0, 1.0)));
     }
 
 }

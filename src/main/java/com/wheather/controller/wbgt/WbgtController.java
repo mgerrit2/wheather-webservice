@@ -5,7 +5,6 @@ import com.wheather.dto.wbgt.WbgtParameterDTO;
 import com.wheather.dto.wbgt.WbgtResonse;
 import com.wheather.interfaceimpl.WbgtServiceInterface;
 import com.wheather.response.exception.WeatherNotFoundException;
-import com.wheather.service.wbgt.WbgtService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;

@@ -17,7 +17,7 @@ public class WheatherAPIService implements WheatherAPInterface {
     private final RestClient restClient;
 
     @Value("${WEATHERAPI_KEY}")
-    private String WEATHERAPI_KEY;
+    private String wheatherApiKey;
 
     public WheatherAPIService(RestClient.Builder restClientBuilder) {
         this.restClient = restClientBuilder.baseUrl("https://api.weatherapi.com/v1").build();
@@ -29,14 +29,14 @@ public class WheatherAPIService implements WheatherAPInterface {
         if (wbgtParameter == null || wbgtParameter.city() == null || wbgtParameter.city().isBlank()) {
             throw new IllegalArgumentException("Stad (city) mag niet leeg zijn");
         }
-        if (WEATHERAPI_KEY == null || WEATHERAPI_KEY.isBlank()) {
+        if (wheatherApiKey == null || wheatherApiKey.isBlank()) {
             throw new IllegalStateException("WEATHERAPI_KEY is niet ingesteld");
         }
 
         CurrentWeatherResponse response = this.restClient.get()
                 .uri(uriBuilder -> uriBuilder
                         .path("/current.json")
-                        .queryParam("key", WEATHERAPI_KEY)
+                        .queryParam("key", wheatherApiKey)
                         .queryParam("q", wbgtParameter.city())
                         .build())
                 .retrieve()
