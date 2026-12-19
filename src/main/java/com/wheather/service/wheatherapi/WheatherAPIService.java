@@ -2,9 +2,7 @@ package com.wheather.service.wheatherapi;
 
 import com.wheather.dto.wbgt.WbgtParameterDTO;
 import com.wheather.dto.wheatherapi.CurrentWeatherResponse;
-import com.wheather.dto.wheatherapi.WeatherApiHistoryResponse;
 import com.wheather.interfaceimpl.WheatherAPInterface;
-import com.wheather.service.wbgt.GeoLocatie;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
