@@ -31,7 +31,10 @@ public class OpenApiConfig {
                     .servers(List.of(
                             new io.swagger.v3.oas.models.servers.Server()
                                     .url("http://localhost:8080")
-                                    .description("localhost")
+                                    .description("localhost"),
+                            new io.swagger.v3.oas.models.servers.Server()
+                                    .url("https://wheather-webservice.onrender.com")
+                                    .description("Render service")
                     ));
     }
     @Bean
