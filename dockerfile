@@ -22,7 +22,7 @@ COPY src src
 
 # Compile fat JAR
 RUN --mount=type=cache,target=/root/.gradle \
-    ./gradlew clean bootJar --no-daemon --no-configuration-cache --stacktrace
+    ./gradlew clean check bootJar --no-daemon --no-configuration-cache --stacktrace
 
 RUN mkdir -p extracted && \
     cd extracted && \
