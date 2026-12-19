@@ -47,7 +47,11 @@ public record WeatherApiHistoryResponse(
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Forecast(
             List<ForecastDay> forecastday
-    ) {}
+    ) {
+        public Forecast {
+            forecastday = forecastday == null ? List.of() : List.copyOf(forecastday);
+        }
+    }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record ForecastDay(
@@ -56,7 +60,11 @@ public record WeatherApiHistoryResponse(
             Day day,
             Astro astro,
             List<Hour> hour
-    ) {}
+    ) {
+        public ForecastDay {
+            hour = hour == null ? List.of() : List.copyOf(hour);
+        }
+    }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Day(

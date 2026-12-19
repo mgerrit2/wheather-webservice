@@ -1,10 +1,13 @@
 package com.wheather.exceptions;
 
 import java.util.Map;
+
+
+import com.wheather.response.exception.WeatherNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.ResponseStatus;
+
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.client.HttpClientErrorException;
 
@@ -17,11 +20,11 @@ public class GlobalExceptionHandler {
                 .body(Map.of("error", "Weather provider rate limit exceeded. Please try again later."));
     }
 
-    @ResponseStatus(HttpStatus.NOT_FOUND)
-    public class WeatherNotFoundException extends RuntimeException {
-        public WeatherNotFoundException(String message) {
-            super(message);
-        }
+    @ExceptionHandler(WeatherNotFoundException.class)
+    public ResponseEntity<Map<String, String>>  handleWeatherNotFound(WeatherNotFoundException ex) {
+        String message = ex.getMessage() != null ? ex.getMessage() : "Weather data not found";
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(Map.of("error", message));
     }
 
 }

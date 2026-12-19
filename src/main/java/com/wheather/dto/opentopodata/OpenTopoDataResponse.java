@@ -16,7 +16,9 @@ public record OpenTopoDataResponse(
         String status
 ) {
 
-
+    public OpenTopoDataResponse {
+        results = results == null ? List.of() : List.copyOf(results);
+    }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     @Schema(name = "ElevationResult", description = "Elevation and coordinate details for a single point")
