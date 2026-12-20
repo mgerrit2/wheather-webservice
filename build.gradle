@@ -28,6 +28,12 @@ dependencies {
 	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0'
 	implementation 'org.springframework.boot:spring-boot-starter-security'
 
+	implementation("org.apache.commons:commons-lang3:3.22.0")
+
+	// radis caching
+	implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+	implementation 'org.springframework.boot:spring-boot-starter-cache'
+
 	compileOnly 'org.projectlombok:lombok'
 	annotationProcessor 'org.projectlombok:lombok'
 
