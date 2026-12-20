@@ -6,11 +6,14 @@ import com.wheather.dto.wheatherapi.CurrentWeatherResponse;
 import com.wheather.interfaceimpl.WheatherAPInterface;
 import com.wheather.response.exception.WeatherNotFoundException;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
+import jakarta.annotation.Nullable;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.http.HttpStatus;
@@ -71,13 +74,27 @@ public class WheatherController {
     @PostMapping(value = "/", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.OK)
     public CurrentWeatherResponse calculateWbgt(
-            @Valid
-            @RequestBody
-            WbgtParameterDTO wbgtParameter){
+            @Parameter(
+                    description = "Municipality",
+                    example = "Diepenbeek",
+                    schema = @Schema(
+                            type = "string",
+                            nullable = true,
+                            minLength = 2,
+                            maxLength = 100,
+                            pattern = "^[\\p{L} .'-]+$"
+                    )
+            )
+            @RequestParam(required = true)
+            @Nullable
+            @Size(min = 2, max = 100)
+            @Pattern(regexp = "^[\\p{L} .'-]+$")
+            String city
+            ){
 
-        return wheatherAPInterface.getcurrentWheatherData(wbgtParameter)
+        return wheatherAPInterface.getcurrentWheatherData(city)
                 .orElseThrow(() -> new WeatherNotFoundException(
-                        "Geen weergegevens gevonden voor stad: " + wbgtParameter.city()
+                        "Geen weergegevens gevonden voor stad: " + city
                 ));
     }
 

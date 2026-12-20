@@ -3,7 +3,9 @@ package com.wheather.service.wheatherapi;
 import com.wheather.dto.wbgt.WbgtParameterDTO;
 import com.wheather.dto.wheatherapi.CurrentWeatherResponse;
 import com.wheather.interfaceimpl.WheatherAPInterface;
+import com.wheather.response.exception.WeatherNotFoundException;
 import lombok.extern.log4j.Log4j2;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
@@ -24,20 +26,20 @@ public class WheatherAPIService implements WheatherAPInterface {
     }
 
 
-    public Optional<CurrentWeatherResponse> getcurrentWheatherData(WbgtParameterDTO wbgtParameter) {
+    public Optional<CurrentWeatherResponse> getcurrentWheatherData(String city) {
 
-        if (wbgtParameter == null || wbgtParameter.city() == null || wbgtParameter.city().isBlank()) {
-            throw new IllegalArgumentException("Stad (city) mag niet leeg zijn");
+        if (StringUtils.isBlank(city)) {
+            throw new WeatherNotFoundException("Stad (city) mag niet leeg zijn");
         }
         if (wheatherApiKey == null || wheatherApiKey.isBlank()) {
-            throw new IllegalStateException("WEATHERAPI_KEY is niet ingesteld");
+            throw new WeatherNotFoundException("WEATHERAPI_KEY is niet ingesteld");
         }
 
         CurrentWeatherResponse response = this.restClient.get()
                 .uri(uriBuilder -> uriBuilder
                         .path("/current.json")
                         .queryParam("key", wheatherApiKey)
-                        .queryParam("q", wbgtParameter.city())
+                        .queryParam("q", city)
                         .build())
                 .retrieve()
                 .body(CurrentWeatherResponse.class);

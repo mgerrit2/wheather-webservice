@@ -1,7 +1,6 @@
 package com.wheather.controller;
 
 import com.wheather.controller.wbgt.WheatherController;
-import com.wheather.dto.wbgt.WbgtParameterDTO;
 import com.wheather.dto.wheatherapi.CurrentWeatherResponse;
 import com.wheather.interfaceimpl.WheatherAPInterface;
 import com.wheather.response.exception.WeatherNotFoundException;
@@ -38,10 +37,11 @@ class WheatherControllerTest {
 
     @Test
     void calculateWbgtReturnsOkWhenServiceReturnsWeatherData() throws Exception {
-        WbgtParameterDTO request = new WbgtParameterDTO("Diepenbeek", true);
+        String request = "Diepenbeek";
+
         CurrentWeatherResponse response = createSampleResponse();
 
-        when(wheatherAPInterface.getcurrentWheatherData(any(WbgtParameterDTO.class)))
+        when(wheatherAPInterface.getcurrentWheatherData(any(String.class)))
                 .thenReturn(Optional.of(response));
 
         mockMvc.perform(post("/api/v1/wheatherdata/")
@@ -53,15 +53,16 @@ class WheatherControllerTest {
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
                 .andExpect(content().json(objectMapper.writeValueAsString(response)));
 
-        verify(wheatherAPInterface).getcurrentWheatherData(any(WbgtParameterDTO.class));
+        verify(wheatherAPInterface).getcurrentWheatherData(any(String.class));
         verifyNoMoreInteractions(wheatherAPInterface);
     }
 
     @Test
     void calculateWbgtThrowsWeatherNotFoundWhenOptionalIsEmpty() throws Exception {
-        WbgtParameterDTO request = new WbgtParameterDTO("OnbekendeStad", false);
+;
+        String request = "OnbekendeStad";
 
-        when(wheatherAPInterface.getcurrentWheatherData(any(WbgtParameterDTO.class)))
+        when(wheatherAPInterface.getcurrentWheatherData(any(String.class)))
                 .thenReturn(Optional.empty());
 
         mockMvc.perform(post("/api/v1/wheatherdata/")
@@ -76,7 +77,7 @@ class WheatherControllerTest {
                     }
                 });
 
-        verify(wheatherAPInterface).getcurrentWheatherData(any(WbgtParameterDTO.class));
+        verify(wheatherAPInterface).getcurrentWheatherData(any(String.class));
         verifyNoMoreInteractions(wheatherAPInterface);
     }
 
