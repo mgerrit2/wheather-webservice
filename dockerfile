@@ -45,6 +45,8 @@ RUN jlink \
 FROM debian:bookworm-slim
 LABEL author="Gerrits Marc"
 
+ARG SPRING_PROFILES_ACTIVE=prod
+
 RUN groupadd -r spring && useradd -r -g spring spring
 
 # Copy custom minimal JRE
@@ -52,6 +54,7 @@ COPY --from=builder /opt/custom-jre /opt/custom-jre
 
 ENV JAVA_HOME=/opt/custom-jre
 ENV PATH="$JAVA_HOME/bin:$PATH"
+ENV SPRING_PROFILES_ACTIVE=${SPRING_PROFILES_ACTIVE}
 
 WORKDIR /application
 
