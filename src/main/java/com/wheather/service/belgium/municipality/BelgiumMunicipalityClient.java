@@ -8,6 +8,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectReader;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -29,26 +30,25 @@ public class BelgiumMunicipalityClient {
 
 
     private final RestClient restClient;
-    private final ObjectMapper objectMapper;
+    private final ObjectReader responseReader;
 
     /**
      * Initializes the RestClient with the base URL for the Opendatasoft API.
      *
      * @param builder Spring's RestClient.Builder used to configure the client
+     * @param objectMapper Jackson ObjectMapper used to create the response reader
      */
     public BelgiumMunicipalityClient(RestClient.Builder builder,ObjectMapper objectMapper) {
         this.restClient = builder
                 .baseUrl("https://public.opendatasoft.com/api/explore/v2.1")
                 .build();
-        this.objectMapper = objectMapper;
+        this.responseReader = objectMapper.readerFor(BelgiumPostalCodeResponse.class);
     }
-
     /**
      * Fetches all Belgian municipalities by paginating through the dataset.
-     * Results are cached under "belgiumMunicipalities" unless the response is null or empty.
+     * Results are cached under "belgiumMunicipalities" unless null or empty.
      *
-     * @return an Optional containing the aggregated response of all municipalities,
-     *         or Optional.empty() if no records were retrieved
+     * @return the aggregated response of all municipalities
      */
     @Cacheable(
             cacheNames = "belgiumMunicipalities",
@@ -99,7 +99,7 @@ public class BelgiumMunicipalityClient {
         }
 
         InputStream decoded = gunzipIfNeeded(response.getBody());
-        return objectMapper.readValue(decoded, BelgiumPostalCodeResponse.class);
+        return responseReader.readValue(decoded);
     }
 
     private static InputStream gunzipIfNeeded(InputStream rawBody) throws IOException {
