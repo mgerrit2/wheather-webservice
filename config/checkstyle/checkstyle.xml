@@ -12,7 +12,7 @@
     <module name="AvoidStarImport">
         <!-- allow Assertions.*-->
         <property name="excludes"
-                  value="java.io,java.net,java.lang.Math,org.junit.jupiter.api.Assertions.*,org.springframework.data.domain,org.springframework.web.bind.annotation.*"/>
+                  value="java.io,java.net,java.lang.Math,java.util,jakarta.validation.constraints,org.junit.jupiter.api.Assertions.*,org.springframework.data.domain,org.springframework.web.bind.annotation.*"/>
         <property name="allowClassImports" value="false"/>
         <property name="allowStaticMemberImports" value="true"/>
     </module>
