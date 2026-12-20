@@ -5,7 +5,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
 /**
- * https://www.opentopodata.org/
+ * @see <a https://www.opentopodata.org/">Wet Bulb Calculator</a>
  */
 @Service
 public class OpenTopoDataAPIService {
@@ -31,6 +31,15 @@ public class OpenTopoDataAPIService {
      *         fails or the response cannot be decoded
      */
     public double getElevation(double lat,double lon){
+
+        String responseTemp = this.restClient.get()
+                .uri(uriBuilder -> uriBuilder
+                        .queryParam("locations", lat+","+lon)
+                        .build())
+                .retrieve()
+                .body(String.class);
+
+
 
         OpenTopoDataResponse response = this.restClient.get()
                 .uri(uriBuilder -> uriBuilder
