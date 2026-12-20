@@ -32,7 +32,6 @@ public class WbgtController {
 
     private final WbgtServiceInterface wbgtService;
 
-
     /**
      * Executes real-time WBGT calculation matrices for specified municipal target locations.
      *
@@ -81,6 +80,8 @@ public class WbgtController {
             @Valid
             @RequestBody
             WbgtParameterDTO wbgtParameter){
+
+
 
         return wbgtService.getWbgtData(wbgtParameter)
                 .orElseThrow(() -> new WeatherNotFoundException(
