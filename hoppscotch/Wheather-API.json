@@ -1,0 +1,103 @@
+{
+  "v": 11,
+  "name": "Wheather-API",
+  "folders": [],
+  "requests": [
+    {
+      "v": "17",
+      "name": "Search  municipalitys",
+      "method": "GET",
+      "endpoint": "http://localhost:8080/api/v1/municipality",
+      "params": [
+        {
+          "key": "name",
+          "value": "",
+          "active": true,
+          "description": ""
+        },
+        {
+          "key": "code",
+          "value": "3590",
+          "active": true,
+          "description": ""
+        },
+        {
+          "key": "province",
+          "value": "",
+          "active": true,
+          "description": ""
+        }
+      ],
+      "headers": [],
+      "preRequestScript": "",
+      "testScript": "",
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "responses": {},
+      "description": null
+    },
+    {
+      "v": "17",
+      "name": "WBGT Safety Calculator",
+      "method": "POST",
+      "endpoint": "http://localhost:8080/api/v1/wbgt/calculate",
+      "params": [],
+      "headers": [],
+      "preRequestScript": "",
+      "testScript": "",
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "body": {
+        "contentType": "application/json",
+        "body": "{\n  \"city\": \"Diepenbeek\",\n  \"met_zon\": true,\n  \"begindate\": \"2026-12-01T00:00:00+01:00\",\n  \"endDate\": \"2026-12-18T13:03:00+01:00\"\n}"
+      },
+      "requestVariables": [],
+      "responses": {},
+      "description": null
+    },
+    {
+      "v": "17",
+      "name": "wheather data",
+      "method": "POST",
+      "endpoint": "http://localhost:8080/api/v1/wheatherdata/",
+      "params": [
+        {
+          "key": "city",
+          "value": "diepenbeek",
+          "active": true,
+          "description": ""
+        }
+      ],
+      "headers": [],
+      "preRequestScript": "",
+      "testScript": "",
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "body": {
+        "contentType": "application/json",
+        "body": ""
+      },
+      "requestVariables": [],
+      "responses": {},
+      "description": null
+    }
+  ],
+  "auth": {
+    "authActive": true,
+    "authType": "none"
+  },
+  "headers": [],
+  "variables": [],
+  "description": ""
+}
