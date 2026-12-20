@@ -33,7 +33,7 @@ public class WbgtServiceWheatherAPI implements WbgtServiceInterface {
             throw new IllegalArgumentException("WBGT target location context must be specified.");
         }
 
-        var result = wheatherAPI.getcurrentWheatherData(wbgtParameter);
+        var result = wheatherAPI.getcurrentWheatherData(wbgtParameter.city());
 
         if (result.isEmpty()) {
             return Optional.empty();
