@@ -32,15 +32,6 @@ public class OpenTopoDataAPIService {
      */
     public double getElevation(double lat,double lon){
 
-        String responseTemp = this.restClient.get()
-                .uri(uriBuilder -> uriBuilder
-                        .queryParam("locations", lat+","+lon)
-                        .build())
-                .retrieve()
-                .body(String.class);
-
-
-
         OpenTopoDataResponse response = this.restClient.get()
                 .uri(uriBuilder -> uriBuilder
                         .queryParam("locations", lat+","+lon)
