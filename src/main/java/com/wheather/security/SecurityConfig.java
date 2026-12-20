@@ -49,7 +49,7 @@ public class SecurityConfig {
         // Sta je Angular app toe
         configuration.setAllowedOrigins(Arrays.asList(
                 "http://localhost:8080",
-                "https://custom-qr-authentication-ui.onrender.com"
+                "https://wheather-webservice.onrender.com"
         ));
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
 
