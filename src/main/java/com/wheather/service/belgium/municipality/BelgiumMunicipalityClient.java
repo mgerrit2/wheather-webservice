@@ -61,6 +61,7 @@ public class BelgiumMunicipalityClient {
                             .queryParam("limit", PAGE_SIZE)
                             .queryParam("offset", currentOffset)
                             .build())
+                    .header("Accept-Encoding", "identity")
                     .retrieve()
                     .body(BelgiumPostalCodeResponse.class);
 
