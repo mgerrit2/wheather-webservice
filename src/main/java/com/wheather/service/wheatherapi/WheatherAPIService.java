@@ -9,6 +9,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
 
 import java.util.Optional;
 
@@ -28,23 +29,28 @@ public class WheatherAPIService implements WheatherAPInterface {
 
     public Optional<CurrentWeatherResponse> getcurrentWheatherData(String city) {
 
-        if (StringUtils.isBlank(city)) {
-            throw new WeatherNotFoundException("Stad (city) mag niet leeg zijn");
-        }
-        if (wheatherApiKey == null || wheatherApiKey.isBlank()) {
-            throw new WeatherNotFoundException("WEATHERAPI_KEY is niet ingesteld");
+        try{
+            if (StringUtils.isBlank(city)) {
+                throw new WeatherNotFoundException("Stad (city) mag niet leeg zijn");
+            }
+            if (wheatherApiKey == null || wheatherApiKey.isBlank()) {
+                throw new WeatherNotFoundException("WEATHERAPI_KEY is niet ingesteld");
+            }
+
+            CurrentWeatherResponse response = this.restClient.get()
+                    .uri(uriBuilder -> uriBuilder
+                            .path("/current.json")
+                            .queryParam("key", wheatherApiKey)
+                            .queryParam("q", city)
+                            .build())
+                    .retrieve()
+                    .body(CurrentWeatherResponse.class);
+
+            return Optional.ofNullable(response);
+        } catch (RestClientException ex) {
+            throw new WeatherNotFoundException(ex.getMessage());
         }
 
-        CurrentWeatherResponse response = this.restClient.get()
-                .uri(uriBuilder -> uriBuilder
-                        .path("/current.json")
-                        .queryParam("key", wheatherApiKey)
-                        .queryParam("q", city)
-                        .build())
-                .retrieve()
-                .body(CurrentWeatherResponse.class);
-
-        return Optional.ofNullable(response);
     }
 
 }

@@ -71,7 +71,7 @@ public class WheatherController {
                             )
                     )
             })
-    @PostMapping(value = "/", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value = "/", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.OK)
     public CurrentWeatherResponse calculateWbgt(
             @Parameter(
@@ -82,13 +82,13 @@ public class WheatherController {
                             nullable = true,
                             minLength = 2,
                             maxLength = 100,
-                            pattern = "^[\\p{L} .'-]+$"
+                            pattern = "^[\\p{L}\\p{M}]+(?:[ .'-’]+[\\p{L}\\p{M}]+)*$"
                     )
             )
             @RequestParam(required = true)
             @Nullable
             @Size(min = 2, max = 100)
-            @Pattern(regexp = "^[\\p{L} .'-]+$")
+            @Pattern(regexp = "^[\\p{L}\\p{M}]+(?:[ .'-’]+[\\p{L}\\p{M}]+)*$")
             String city
             ){
 
