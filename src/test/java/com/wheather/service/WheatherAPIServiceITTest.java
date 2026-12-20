@@ -2,7 +2,6 @@ package com.wheather.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.wheather.dto.wbgt.WbgtParameterDTO;
 import com.wheather.service.wheatherapi.WheatherAPIService;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -33,7 +32,7 @@ class WheatherAPIServiceITTest {
     @Disabled("Live WeatherAPI call requires a valid external API key and network access")
     void getWbgtParameters_liveCall_whenImplemented() {
 
-        var result = service.getcurrentWheatherData(new WbgtParameterDTO("Diepenbeek",false));
+        var result = service.getcurrentWheatherData("Diepenbeek");
 
         assertThat(result).isNotNull();
     }
