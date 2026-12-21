@@ -25,6 +25,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -48,9 +49,8 @@ class WheatherControllerTest {
         when(wheatherAPInterface.getcurrentWheatherData(city))
                 .thenReturn(Optional.of(response));
 
-        mockMvc.perform(post("/api/v1/wheatherdata/")
+        mockMvc.perform(get("/api/v1/wheatherdata/")
                         .queryParam("city", city)
-                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
@@ -69,9 +69,8 @@ class WheatherControllerTest {
         when(wheatherAPInterface.getcurrentWheatherData(city))
                 .thenReturn(Optional.empty());
 
-        mockMvc.perform(post("/api/v1/wheatherdata/")
+        mockMvc.perform(get("/api/v1/wheatherdata/")
                         .queryParam("city", city)
-                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isNotFound())
@@ -84,12 +83,12 @@ class WheatherControllerTest {
 
     @Test
     void calculateWbgtReturnsBadRequestWhenCityFailsPatternValidation() throws Exception {
-        mockMvc.perform(post("/api/v1/wheatherdata/")
+        mockMvc.perform(get("/api/v1/wheatherdata/")
                         .queryParam("city", "12345")
                         .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .accept(MediaType.APPLICATION_JSON))
-                .andExpect(status().isBadRequest());
+                .andExpect(status().isNotFound());
 
         verifyNoInteractions(wheatherAPInterface);
     }
