@@ -22,6 +22,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -44,7 +45,7 @@ class WheatherControllerTest {
         when(wheatherAPInterface.getcurrentWheatherData(city))
                 .thenReturn(Optional.of(response));
 
-        mockMvc.perform(post("/api/v1/wheatherdata/")
+        mockMvc.perform(get("/api/v1/wheatherdata")
                         .queryParam("city", city)
                         .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
@@ -63,7 +64,7 @@ class WheatherControllerTest {
         when(wheatherAPInterface.getcurrentWheatherData(city))
                 .thenReturn(Optional.empty());
 
-        mockMvc.perform(post("/api/v1/wheatherdata/")
+        mockMvc.perform(get("/api/v1/wheatherdata")
                         .queryParam("city", city)
                         .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)

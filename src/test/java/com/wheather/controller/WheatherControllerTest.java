@@ -49,7 +49,7 @@ class WheatherControllerTest {
         when(wheatherAPInterface.getcurrentWheatherData(city))
                 .thenReturn(Optional.of(response));
 
-        mockMvc.perform(get("/api/v1/wheatherdata/")
+        mockMvc.perform(get("/api/v1/wheatherdata")
                         .queryParam("city", city)
                         .contentType(MediaType.APPLICATION_JSON)
                         .accept(MediaType.APPLICATION_JSON))
@@ -69,7 +69,7 @@ class WheatherControllerTest {
         when(wheatherAPInterface.getcurrentWheatherData(city))
                 .thenReturn(Optional.empty());
 
-        mockMvc.perform(get("/api/v1/wheatherdata/")
+        mockMvc.perform(get("/api/v1/wheatherdata")
                         .queryParam("city", city)
                         .contentType(MediaType.APPLICATION_JSON)
                         .accept(MediaType.APPLICATION_JSON))
