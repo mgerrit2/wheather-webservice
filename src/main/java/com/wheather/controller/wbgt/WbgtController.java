@@ -23,11 +23,11 @@ import org.springframework.web.bind.annotation.*;
  * Hardened REST Controller exposing internal WBGT calculation engines.
  * Secured against route manipulation, buffer injection, and malformed entity schemas.
  */
-@Tag(name = "WBGT Safety Calculator", description = "Endpoints for assessing workplace thermal load hazards and work-rest intervals.")
 @Log4j2
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/v1/wbgt")
+@Tag(name = "WBGT Safety Calculator", description = "Endpoints for assessing workplace thermal load hazards and work-rest intervals.")
 public class WbgtController {
 
     private final WbgtServiceInterface wbgtService;
