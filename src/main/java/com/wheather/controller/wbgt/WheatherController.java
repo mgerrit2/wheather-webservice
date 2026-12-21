@@ -1,18 +1,15 @@
 package com.wheather.controller.wbgt;
 
-import com.wheather.dto.wbgt.WbgtParameterDTO;
-
 import com.wheather.dto.wheatherapi.CurrentWeatherResponse;
 import com.wheather.interfaceimpl.WheatherAPInterface;
 import com.wheather.response.exception.WeatherNotFoundException;
+import com.wheather.validator.city.ValidCity;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.annotation.Nullable;
-import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
@@ -26,7 +23,10 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/v1/wheatherdata")
-@Tag(name = "Wheather data info")
+@Tag(
+        name = "Wheather data info",
+        description = "Endpoints for retrieving current weather data by municipality name, with NFC-normalized @ValidCity and length validation and ProblemDetail error responses."
+)
 public class WheatherController {
 
     private final WheatherAPInterface wheatherAPInterface;
@@ -71,24 +71,23 @@ public class WheatherController {
                             )
                     )
             })
-    @GetMapping(value = "/", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value = "",
+            produces = MediaType.APPLICATION_JSON_VALUE
+    )
     @ResponseStatus(HttpStatus.OK)
-    public CurrentWeatherResponse calculateWbgt(
+    public CurrentWeatherResponse calculateWheatherController(
             @Parameter(
-                    description = "Municipality",
+                    description = "city",
                     example = "Diepenbeek",
                     schema = @Schema(
                             type = "string",
-                            nullable = true,
                             minLength = 2,
-                            maxLength = 100,
-                            pattern = "^[\\p{L}\\p{M}]+(?:[ .'-’]+[\\p{L}\\p{M}]+)*$"
+                            maxLength = 100
                     )
             )
             @RequestParam(required = true)
-            @Nullable
             @Size(min = 2, max = 100)
-            @Pattern(regexp = "^[\\p{L}\\p{M}]+(?:[ .'-’]+[\\p{L}\\p{M}]+)*$")
+            @ValidCity
             String city
             ){
 
