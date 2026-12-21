@@ -34,6 +34,12 @@ public class SecurityConfig {
                                 "/v3/api-docs/**",
                                 "/api/v1/**"
                         ).permitAll()
+                        .requestMatchers(
+                                "/actuator/health",
+                                "/actuator/health/liveness",
+                                "/actuator/health/readiness",
+                                "/actuator/info"
+                        ).permitAll()
                         .anyRequest().authenticated()
                 )
 

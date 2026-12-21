@@ -12,6 +12,10 @@
 - [Swagger localhost](http://localhost:8080/swagger-ui/index.html)
 - [Swagger on render](https://wheather-webservice.onrender.com/swagger-ui/index.html)
 
+### Actuator
+http://localhost:8080/actuator/health
+http://localhost:8080/actuator/health
+
 ## issue
 ### Meteo
 Meteo work only with key from render
