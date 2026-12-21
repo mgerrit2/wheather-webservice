@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotNull;
@@ -22,6 +23,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/elevation")
+@Tag(
+        name = "Elevation info",
+        description = "Endpoints for retrieving ground elevation in meters from OpenTopoData for WGS84 latitude and longitude coordinates, with ProblemDetail error responses."
+)
 public class OpenTopoDataController {
 
     private final OpenTopoDataAPIService openTopoDataAPIService;
