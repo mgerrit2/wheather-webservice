@@ -7,6 +7,7 @@ import com.wheather.response.exception.WeatherNotFoundException;
 import lombok.extern.log4j.Log4j2;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
@@ -27,6 +28,11 @@ public class WheatherAPIService implements WheatherAPInterface {
     }
 
 
+    @Cacheable(
+            cacheNames = "WheatherData",
+            key = "#city == null ? 'unknown' : #city.toLowerCase().trim()",
+            unless = "#result == null"
+    )
     public Optional<CurrentWeatherResponse> getcurrentWheatherData(String city) {
 
         try{
@@ -48,7 +54,7 @@ public class WheatherAPIService implements WheatherAPInterface {
 
             return Optional.ofNullable(response);
         } catch (RestClientException ex) {
-            throw new WeatherNotFoundException(ex.getMessage());
+            throw new WeatherNotFoundException(ex.getMessage(),ex);
         }
 
     }
