@@ -4,10 +4,10 @@ import com.wheather.dto.opendatasoft.BelgiumPostalCodeResponse;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.Optional;
+import java.text.Collator;
+import java.util.*;
+import java.util.function.Function;
+import java.util.function.Predicate;
 
 @Service
 @AllArgsConstructor
@@ -30,6 +30,9 @@ public class BelgiumMunicipalityService {
             return Optional.empty();
         }
 
+        Collator nlCollator = Collator.getInstance(Locale.forLanguageTag("nl-BE"));
+        nlCollator.setStrength(Collator.PRIMARY); // case- and accent-insensitive
+
         List<BelgiumPostalCodeResponse.BelgiumPostalCode> matches = response.results().stream()
                 .filter(record -> isBlankOrMatchesLike(nullableList(record.provNameNl()), province))
                 .filter(record -> isBlankOrMatchesLike(
@@ -37,9 +40,20 @@ public class BelgiumMunicipalityService {
                         cityCode
                 ))
                 .filter(record -> isBlankOrMatchesLike(nullableList(record.munNameNl()), cityName))
+                .distinct()
+                .filter(distinctByKey(BelgiumPostalCodeResponse.BelgiumPostalCode::munNameNl))
+                .sorted(Comparator.comparing(
+                        BelgiumPostalCodeResponse.BelgiumPostalCode::munNameNl,
+                        Comparator.nullsLast(nlCollator)
+                ))
                 .toList();
 
         return Optional.of(new BelgiumPostalCodeResponse(matches.size(), matches));
+    }
+
+    private static <T> Predicate<T> distinctByKey(Function<? super T, ?> keyExtractor) {
+        Set<Object> seen = new HashSet<>();
+        return t -> seen.add(keyExtractor.apply(t));
     }
 
     private List<String> nullableList(String... values) {
