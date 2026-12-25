@@ -1,6 +1,7 @@
 package com.wheather.dto.wheatherapi;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 
@@ -36,6 +37,7 @@ public record CurrentWeatherResponse(
      * @param localtime      current local date and time formatted as {@code yyyy-MM-dd HH:mm}
      */
     @JsonIgnoreProperties(ignoreUnknown = true)
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public record LocationDto(
             @Schema(description = "City or place name", example = "London")
             String name,
@@ -47,16 +49,18 @@ public record CurrentWeatherResponse(
             String country,
 
             @Schema(description = "Latitude in decimal degrees", example = "51.5171")
-            double lat,
+            Double lat,
 
             @Schema(description = "Longitude in decimal degrees", example = "-0.1062")
-            double lon,
+            Double lon,
 
             @Schema(description = "IANA timezone identifier", example = "Europe/London")
             @JsonProperty("tz_id") String tzId,
 
             @Schema(description = "Current local date and time (yyyy-MM-dd HH:mm)", example = "2026-12-18 13:40")
-            @JsonProperty("localtime_epoch") long localtimeEpoch,
+            @JsonProperty("localtime_epoch") Long localtimeEpoch,
+
+
             String localtime
     ) {}
 
@@ -104,6 +108,7 @@ public record CurrentWeatherResponse(
      * @param gti              global tilted irradiance (W/m²)
      */
     @JsonIgnoreProperties(ignoreUnknown = true)
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @Schema(name = "CurrentWeatherObservation", description = "Current weather metrics and radiation values")
     public record CurrentDto(
             @JsonProperty("last_updated_epoch")
@@ -115,66 +120,76 @@ public record CurrentWeatherResponse(
             String lastUpdated,
 
             @Schema(description = "Air temperature in degrees Celsius", example = "10.1")
-            @JsonProperty("temp_c") double tempC,
+            @JsonProperty("temp_c") Double tempC,
 
             @Schema(description = "Air temperature in degrees Fahrenheit", example = "50.2")
-            @JsonProperty("temp_f") double tempF,
+            @JsonProperty("temp_f") Double tempF,
 
             @Schema(description = "Daylight indicator (1 = day, 0 = night)", allowableValues = {"0", "1"}, example = "1")
-            @JsonProperty("is_day") int isDay,
+            @JsonProperty("is_day") Integer isDay,
 
             @Schema(description = "Weather condition summary")
             ConditionDto condition,
 
             @Schema(description = "Wind speed in miles per hour", example = "6.9")
-            @JsonProperty("wind_mph") double windMph,
+            @JsonProperty("wind_mph") Double windMph,
 
             @Schema(description = "Wind speed in kilometers per hour", example = "11.2")
-            @JsonProperty("wind_kph") double windKph,
+            @JsonProperty("wind_kph") Double windKph,
 
             @Schema(description = "Wind direction in meteorological degrees", minimum = "0", maximum = "360", example = "217")
-            @JsonProperty("wind_degree") int windDegree,
+            @JsonProperty("wind_degree") Integer windDegree,
 
             @Schema(description = "16-point compass wind direction", example = "SW")
             @JsonProperty("wind_dir") String windDir,
 
             @Schema(description = "Barometric pressure in millibars (hPa)", example = "993.0")
-            @JsonProperty("pressure_mb") double pressureMb,
+            @JsonProperty("pressure_mb") Double pressureMb,
 
             @Schema(description = "Barometric pressure in inches of mercury", example = "29.32")
-            @JsonProperty("pressure_in") double pressureIn,
+            @JsonProperty("pressure_in") Double pressureIn,
 
-            @Schema(description = "Precipitation(any liquid or solid water that condenses in the atmosphere and falls to the ground under gravity)" +
+            /**
+             * @see <a href="https://www.youtube.com/watch?v=KsnhbEaChfQ">
+             * What is Precipitation?</a>
+             */
+            @Schema(description = "Precipitation(any liquid or solid water that condenses in " +
+                    "the atmosphere and falls to the ground under gravity)" +
                     " amount in millimeters", example = "0.01")
-            @JsonProperty("precip_mm") double precipMm,
+            @JsonProperty("precip_mm") Double precipMm,
 
-            @Schema(description = "Precipitation(any liquid or solid water that condenses in the atmosphere and falls to the ground under gravity)" +
+            /**
+             *  @see <a href="https://www.youtube.com/watch?v=KsnhbEaChfQ">
+             *  What is Precipitation?</a>
+             */
+            @Schema(description = "Precipitation(any liquid or solid water that condenses " +
+                    "in the atmosphere and falls to the ground under gravity)" +
                     " amount in inches", example = "0.0")
-            @JsonProperty("precip_in") double precipIn,
+            @JsonProperty("precip_in") Double precipIn,
 
             @Schema(description = "Relative humidity percentage", minimum = "0", maximum = "100", example = "94")
-            int humidity,
+            Integer humidity,
 
             @Schema(description = "Cloud cover percentage", minimum = "0", maximum = "100", example = "75")
-            int cloud,
+            Integer cloud,
 
             @Schema(description = "Feels-like temperature in degrees Celsius", example = "8.6")
-            @JsonProperty("feelslike_c") double feelsLikeC,
+            @JsonProperty("feelslike_c") Double feelsLikeC,
 
             @Schema(description = "Feels-like temperature in degrees Fahrenheit", example = "47.4")
-            @JsonProperty("feelslike_f") double feelsLikeF,
+            @JsonProperty("feelslike_f") Double feelsLikeF,
 
             @Schema(description = "Wind chill temperature in degrees Celsius", example = "8.9")
-            @JsonProperty("windchill_c") double windchillC,
+            @JsonProperty("windchill_c") Double windchillC,
 
             @Schema(description = "Wind chill temperature in degrees Fahrenheit", example = "48.0")
-            @JsonProperty("windchill_f") double windchillF,
+            @JsonProperty("windchill_f") Double windchillF,
 
             @Schema(description = "Heat index temperature in degrees Celsius", example = "10.4")
-            @JsonProperty("heatindex_c") double heatIndexC,
+            @JsonProperty("heatindex_c") Double heatIndexC,
 
             @Schema(description = "Heat index temperature in degrees Fahrenheit", example = "50.6")
-            @JsonProperty("heatindex_f") double heatIndexF,
+            @JsonProperty("heatindex_f") Double heatIndexF,
 
             /**
              * The dew point is the temperature air must be cooled to (at constant pressure) for it to
@@ -182,55 +197,55 @@ public record CurrentWeatherResponse(
              * Once air hits its dew point, excess moisture condenses into dew, fog, or cloud droplets.
              */
             @Schema(description = "Dew point temperature in degrees Celsius", example = "7.3")
-            @JsonProperty("dewpoint_c") double dewpointC,
+            @JsonProperty("dewpoint_c") Double dewpointC,
 
             @Schema(description = "Dew point temperature in degrees Fahrenheit", example = "45.1")
-            @JsonProperty("dewpoint_f") double dewpointF,
+            @JsonProperty("dewpoint_f") Double dewpointF,
 
             @Schema(description = "Visibility distance in kilometers", example = "10.0")
-            @JsonProperty("vis_km") double visKm,
+            @JsonProperty("vis_km") Double visKm,
 
             @Schema(description = "Visibility distance in miles", example = "6.0")
-            @JsonProperty("vis_miles") double visMiles,
+            @JsonProperty("vis_miles") Double visMiles,
 
             @Schema(description = "UV index", example = "0.4")
-            double uv,
+            Double uv,
 
             @Schema(description = "Wind gust speed in miles per hour", example = "19.1")
-            @JsonProperty("gust_mph") double gustMph,
+            @JsonProperty("gust_mph") Double gustMph,
 
             @Schema(description = "Wind gust speed in kilometers per hour", example = "30.7")
-            @JsonProperty("gust_kph") double gustKph,
+            @JsonProperty("gust_kph") Double gustKph,
 
             @Schema(description = "Rain indicator (1 = yes, 0 = no)", allowableValues = {"0", "1"}, example = "0")
-            @JsonProperty("will_it_rain") int willItRain,
+            @JsonProperty("will_it_rain") Integer willItRain,
 
             @Schema(description = "Probability of rain percentage", minimum = "0", maximum = "100", example = "22")
-            @JsonProperty("chance_of_rain") int chanceOfRain,
+            @JsonProperty("chance_of_rain") Integer chanceOfRain,
 
             @Schema(description = "Snow indicator (1 = yes, 0 = no)", allowableValues = {"0", "1"}, example = "0")
-            @JsonProperty("will_it_snow") int willItSnow,
+            @JsonProperty("will_it_snow") Integer willItSnow,
 
             @Schema(description = "Probability of snow percentage", minimum = "0", maximum = "100", example = "0")
-            @JsonProperty("chance_of_snow") int chanceOfSnow,
+            @JsonProperty("chance_of_snow") Integer chanceOfSnow,
 
             @Schema(description = "  wet-bulb temperature in degrees Celsius(vochttemperatuur)", example = "8.7")
-            @JsonProperty("wetbulb_c") double wetbulbC,
+            @JsonProperty("wetbulb_c") Double wetbulbC,
 
             @Schema(description = "Wet-bulb temperature in degrees Fahrenheit", example = "47.7")
-            @JsonProperty("wetbulb_f") double wetbulbF,
+            @JsonProperty("wetbulb_f") Double wetbulbF,
 
             @Schema(description = "Shortwave solar radiation in W/m²", example = "207.7")
-            @JsonProperty("short_rad") double shortRad,
+            @JsonProperty("short_rad") Double shortRad,
 
             @Schema(description = "Diffuse solar radiation in W/m²", example = "101.55")
-            @JsonProperty("diff_rad") double diffRad,
+            @JsonProperty("diff_rad") Double diffRad,
 
             @Schema(description = "Direct normal irradiance in W/m²", example = "417.23")
-            double dni,
+            Double dni,
 
             @Schema(description = "Global tilted irradiance in W/m²", example = "90.22")
-            double gti
+            Double gti
     ) {}
 
     /**
@@ -241,6 +256,7 @@ public record CurrentWeatherResponse(
      * @param code WeatherAPI numeric condition code
      */
     @JsonIgnoreProperties(ignoreUnknown = true)
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @Schema(name = "WeatherCondition", description = "Sky and weather condition details")
     public record ConditionDto(
 
@@ -251,7 +267,6 @@ public record CurrentWeatherResponse(
             String icon,
 
             @Schema(description = "WeatherAPI numeric condition code", example = "1006")
-            int code
+            Integer code
     ) {}
-
 }
