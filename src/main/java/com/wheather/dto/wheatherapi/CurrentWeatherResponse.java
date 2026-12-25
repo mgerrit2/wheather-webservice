@@ -16,6 +16,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
  * @param current  current weather observations and derived meteorological metrics
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public record CurrentWeatherResponse(
         @Schema(description = "Geographic, administrative, and local time metadata for the queried location")
         LocationDto location,

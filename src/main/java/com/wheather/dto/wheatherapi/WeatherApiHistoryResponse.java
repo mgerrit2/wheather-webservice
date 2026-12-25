@@ -1,6 +1,7 @@
 package com.wheather.dto.wheatherapi;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 
@@ -17,6 +18,7 @@ import java.util.List;
  * @param current  current weather observations and derived meteorological metrics
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
+@JsonInclude(JsonInclude.Include.NON_NULL)
 @Schema(
         name = "CurrentWeatherResponse",
         description = "Current weather response payload from WeatherAPI /v1/current.json"
@@ -30,6 +32,7 @@ public record WeatherApiHistoryResponse(
 ) {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public record Location(
             @Schema(description = "City or place name", example = "London")
             String name,
@@ -37,13 +40,14 @@ public record WeatherApiHistoryResponse(
             @Schema(description = "Country name", example = "United Kingdom")
             String region,
             String country,
-            double lat,
-            double lon,
+            Double lat,
+            Double lon,
             @JsonProperty("tz_id") String tzId,
             @JsonProperty("localtime_epoch") long localtimeEpoch,
             String localtime
     ) {}
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Forecast(
             List<ForecastDay> forecastday
@@ -53,6 +57,7 @@ public record WeatherApiHistoryResponse(
         }
     }
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record ForecastDay(
             String date,
@@ -66,30 +71,32 @@ public record WeatherApiHistoryResponse(
         }
     }
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Day(
-            @JsonProperty("maxtemp_c") double maxTempC,
-            @JsonProperty("maxtemp_f") double maxTempF,
-            @JsonProperty("mintemp_c") double minTempC,
-            @JsonProperty("mintemp_f") double minTempF,
-            @JsonProperty("avgtemp_c") double avgTempC,
-            @JsonProperty("avgtemp_f") double avgTempF,
-            @JsonProperty("maxwind_mph") double maxWindMph,
-            @JsonProperty("maxwind_kph") double maxWindKph,
-            @JsonProperty("totalprecip_mm") double totalPrecipMm,
-            @JsonProperty("totalprecip_in") double totalPrecipIn,
-            @JsonProperty("totalsnow_cm") double totalSnowCm,
-            @JsonProperty("avgvis_km") double avgVisKm,
-            @JsonProperty("avgvis_miles") double avgVisMiles,
-            @JsonProperty("avghumidity") int avgHumidity,
-            @JsonProperty("daily_will_it_rain") int dailyWillItRain,
-            @JsonProperty("daily_chance_of_rain") int dailyChanceOfRain,
-            @JsonProperty("daily_will_it_snow") int dailyWillItSnow,
-            @JsonProperty("daily_chance_of_snow") int dailyChanceOfSnow,
+            @JsonProperty("maxtemp_c") Double maxTempC,
+            @JsonProperty("maxtemp_f") Double maxTempF,
+            @JsonProperty("mintemp_c") Double minTempC,
+            @JsonProperty("mintemp_f") Double minTempF,
+            @JsonProperty("avgtemp_c") Double avgTempC,
+            @JsonProperty("avgtemp_f") Double avgTempF,
+            @JsonProperty("maxwind_mph") Double maxWindMph,
+            @JsonProperty("maxwind_kph") Double maxWindKph,
+            @JsonProperty("totalprecip_mm") Double totalPrecipMm,
+            @JsonProperty("totalprecip_in") Double totalPrecipIn,
+            @JsonProperty("totalsnow_cm") Double totalSnowCm,
+            @JsonProperty("avgvis_km") Double avgVisKm,
+            @JsonProperty("avgvis_miles") Double avgVisMiles,
+            @JsonProperty("avghumidity") Double avgHumidity,
+            @JsonProperty("daily_will_it_rain") Integer dailyWillItRain,
+            @JsonProperty("daily_chance_of_rain") Integer dailyChanceOfRain,
+            @JsonProperty("daily_will_it_snow") Integer dailyWillItSnow,
+            @JsonProperty("daily_chance_of_snow") Integer dailyChanceOfSnow,
             Condition condition,
-            double uv
+            Double uv
     ) {}
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Astro(
             String sunrise,
@@ -97,51 +104,53 @@ public record WeatherApiHistoryResponse(
             String moonrise,
             String moonset,
             @JsonProperty("moon_phase") String moonPhase,
-            @JsonProperty("moon_illumination") int moonIllumination
+            @JsonProperty("moon_illumination") Integer moonIllumination
     ) {}
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Hour(
-            @JsonProperty("time_epoch") long timeEpoch,
+            @JsonProperty("time_epoch") Long timeEpoch,
             String time,
-            @JsonProperty("temp_c") double tempC,
-            @JsonProperty("temp_f") double tempF,
-            @JsonProperty("is_day") int isDay,
+            @JsonProperty("temp_c") Double tempC,
+            @JsonProperty("temp_f") Double tempF,
+            @JsonProperty("is_day") Integer isDay,
             Condition condition,
-            @JsonProperty("wind_mph") double windMph,
-            @JsonProperty("wind_kph") double windKph,
-            @JsonProperty("wind_degree") int windDegree,
+            @JsonProperty("wind_mph") Double windMph,
+            @JsonProperty("wind_kph") Double windKph,
+            @JsonProperty("wind_degree") Integer windDegree,
             @JsonProperty("wind_dir") String windDir,
-            @JsonProperty("pressure_mb") double pressureMb,
-            @JsonProperty("pressure_in") double pressureIn,
-            @JsonProperty("precip_mm") double precipMm,
-            @JsonProperty("precip_in") double precipIn,
-            @JsonProperty("snow_cm") double snowCm,
-            int humidity,
-            int cloud,
-            @JsonProperty("feelslike_c") double feelsLikeC,
-            @JsonProperty("feelslike_f") double feelsLikeF,
-            @JsonProperty("windchill_c") double windchillC,
-            @JsonProperty("windchill_f") double windchillF,
-            @JsonProperty("heatindex_c") double heatIndexC,
-            @JsonProperty("heatindex_f") double heatIndexF,
-            @JsonProperty("dewpoint_c") double dewpointC,
-            @JsonProperty("dewpoint_f") double dewpointF,
-            @JsonProperty("will_it_rain") int willItRain,
-            @JsonProperty("chance_of_rain") int chanceOfRain,
-            @JsonProperty("will_it_snow") int willItSnow,
-            @JsonProperty("chance_of_snow") int chanceOfSnow,
-            @JsonProperty("vis_km") double visKm,
-            @JsonProperty("vis_miles") double visMiles,
-            @JsonProperty("gust_mph") double gustMph,
-            @JsonProperty("gust_kph") double gustKph,
-            double uv
+            @JsonProperty("pressure_mb") Double pressureMb,
+            @JsonProperty("pressure_in") Double pressureIn,
+            @JsonProperty("precip_mm") Double precipMm,
+            @JsonProperty("precip_in") Double precipIn,
+            @JsonProperty("snow_cm") Double snowCm,
+            Integer humidity,
+            Integer cloud,
+            @JsonProperty("feelslike_c") Double feelsLikeC,
+            @JsonProperty("feelslike_f") Double feelsLikeF,
+            @JsonProperty("windchill_c") Double windchillC,
+            @JsonProperty("windchill_f") Double windchillF,
+            @JsonProperty("heatindex_c") Double heatIndexC,
+            @JsonProperty("heatindex_f") Double heatIndexF,
+            @JsonProperty("dewpoint_c") Double dewpointC,
+            @JsonProperty("dewpoint_f") Double dewpointF,
+            @JsonProperty("will_it_rain") Integer willItRain,
+            @JsonProperty("chance_of_rain") Integer chanceOfRain,
+            @JsonProperty("will_it_snow") Integer willItSnow,
+            @JsonProperty("chance_of_snow") Integer chanceOfSnow,
+            @JsonProperty("vis_km") Double visKm,
+            @JsonProperty("vis_miles") Double visMiles,
+            @JsonProperty("gust_mph") Double gustMph,
+            @JsonProperty("gust_kph") Double gustKph,
+            Double uv
     ) {}
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Condition(
             String text,
             String icon,
-            int code
+            Integer code
     ) {}
 }
