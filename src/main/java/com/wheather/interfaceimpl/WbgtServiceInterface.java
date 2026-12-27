@@ -8,4 +8,5 @@ import java.util.Optional;
 
 public interface WbgtServiceInterface {
     Optional<WbgtResonse> getWbgtData(WbgtParameterDTO wbgtParameter);
+    Optional<WbgtResonse> getWbgtData(WbgtParameterDTO wbgtParameter, String language);
 }
