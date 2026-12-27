@@ -32,8 +32,8 @@ public class WbgtServiceWheatherAPI implements WbgtServiceInterface {
         LOW("low", "white"),
         MODERATE("moderate", "orange"),
         HIGH("high", "red"),
-        SEVERE("severe", "black"),
-        EXTREME("extreme", "black");
+        SEVERE("severe", "red-pulsing"),
+        EXTREME("extreme", "red-pulsing");
 
         private final String key;
         private final String flagColor;
