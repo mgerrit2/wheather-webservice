@@ -17,6 +17,14 @@ import java.time.ZonedDateTime;
 import java.util.Locale;
 import java.util.Optional;
 
+/**
+ * Primary {@link WbgtServiceInterface} implementation that calculates the Wet-Bulb Globe
+ * Temperature (WBGT) using current weather data from {@link WheatherAPInterface}.
+ *
+ * <p>Supports both outdoor (with solar radiation / globe temperature) and indoor/shaded
+ * WBGT formulas, maps the resulting temperature to a {@link RiskTier}, and resolves
+ * localized safety recommendations via {@link MessageSource}.</p>
+ */
 @Log4j2
 @RequiredArgsConstructor
 @Service
@@ -27,6 +35,11 @@ public class WbgtServiceWheatherAPI implements WbgtServiceInterface {
     private static final  String FLAG_COLOR_BLACK = "black";
     private final MessageSource messageSource;
 
+    /**
+     * Internal classification of WBGT heat-stress risk tiers.
+     * Each tier defines an i18n message key suffix and a corresponding flag color
+     * consumed by the frontend.
+     */
     private enum RiskTier {
         NONE("none", "green"),
         LOW("low", "white"),
@@ -44,11 +57,33 @@ public class WbgtServiceWheatherAPI implements WbgtServiceInterface {
         }
     }
 
+    /**
+     * Calculates WBGT data and localized guidance using the default {@code nl-BE} locale.
+     *
+     * @param wbgtParameter input parameters containing the target city and sun-exposure flag
+     * @return an {@link Optional} containing the calculated {@link WbgtResonse},
+     *         or {@link Optional#empty()} if no weather data is available for the city
+     * @throws IllegalArgumentException if {@code wbgtParameter} or its city is {@code null}
+     */
     @Override
     public Optional<WbgtResonse> getWbgtData(WbgtParameterDTO wbgtParameter) {
         return getWbgtData(wbgtParameter, "nl-BE");
     }
 
+    /**
+     * Calculates WBGT data and localized safety recommendations for the given parameters and language.
+     *
+     * <ul>
+     *   <li>With sun exposure ({@code metZon == true}): {@code 0.7 * wetBulb + 0.2 * globe + 0.1 * dryBulb}</li>
+     *   <li>Without sun exposure ({@code metZon == false}): {@code 0.7 * wetBulb + 0.3 * dryBulb}</li>
+     * </ul>
+     *
+     * @param wbgtParameter input parameters containing the target city and sun-exposure flag
+     * @param language      BCP 47 language tag (e.g., {@code "nl-BE"}, {@code "en"}, {@code "fr_BE"})
+     * @return an {@link Optional} containing the calculated {@link WbgtResonse},
+     *         or {@link Optional#empty()} if no weather data is returned by the provider
+     * @throws IllegalArgumentException if {@code wbgtParameter} or {@code wbgtParameter.city()} is {@code null}
+     */
     @Override
     public Optional<WbgtResonse> getWbgtData(WbgtParameterDTO wbgtParameter, String language) {
 
@@ -117,6 +152,12 @@ public class WbgtServiceWheatherAPI implements WbgtServiceInterface {
                 .build());
     }
 
+    /**
+     * Maps a calculated WBGT temperature (in °C) to its corresponding {@link RiskTier}.
+     *
+     * @param wbgt calculated WBGT value in degrees Celsius
+     * @return the matching {@link RiskTier}
+     */
     private RiskTier resolveTier(double wbgt) {
         if (wbgt < 25.5) return RiskTier.NONE;
         if (wbgt <= 27.7) return RiskTier.LOW;
@@ -126,10 +167,26 @@ public class WbgtServiceWheatherAPI implements WbgtServiceInterface {
         return RiskTier.EXTREME;
     }
 
+    /**
+     * Resolves a localized message from {@link MessageSource}, falling back to the message code
+     * itself if no translation is found.
+     *
+     * @param code   the message property key
+     * @param locale the target locale
+     * @return the localized text, or {@code code} if missing
+     */
     private String msg(String code, Locale locale) {
         return messageSource.getMessage(code, null, code, locale);
     }
 
+    /**
+     * Normalizes a language tag into a {@link Locale}.
+     * Defaults to {@code nl-BE} when the input is blank or invalid, and defaults the country
+     * to {@code BE} when only a language code is supplied.
+     *
+     * @param language raw language tag (underscores or hyphens accepted)
+     * @return the resolved {@link Locale}
+     */
     private Locale resolveLocale(String language) {
         if (language == null || language.isBlank()) {
             return Locale.of("nl", "BE");
