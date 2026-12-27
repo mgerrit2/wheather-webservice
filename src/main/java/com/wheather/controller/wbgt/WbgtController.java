@@ -27,7 +27,10 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/v1/wbgt")
-@Tag(name = "WBGT Safety Calculator", description = "Endpoints for assessing workplace thermal load hazards and work-rest intervals.")
+@Tag(
+        name = "WBGT Safety Calculator",
+        description = "Endpoints for assessing workplace thermal load hazards and work-rest intervals."
+)
 public class WbgtController {
 
     private final WbgtServiceInterface wbgtService;
@@ -74,12 +77,18 @@ public class WbgtController {
                     )
             )
     )
-    @PostMapping(value = "/calculate", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
+    @PostMapping(value = "/calculate",
+            produces = MediaType.APPLICATION_JSON_VALUE,
+            consumes = MediaType.APPLICATION_JSON_VALUE
+    )
     @ResponseStatus(HttpStatus.OK)
     public WbgtResonse calculateWbgt(
             @Valid
             @RequestBody
-            WbgtParameterDTO wbgtParameter){
+            WbgtParameterDTO wbgtParameter,
+            @RequestParam(defaultValue = "nl-BE")
+            String language
+    ){
 
 
 
