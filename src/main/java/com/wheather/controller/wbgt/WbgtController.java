@@ -86,13 +86,12 @@ public class WbgtController {
             @Valid
             @RequestBody
             WbgtParameterDTO wbgtParameter,
+            // en-US
             @RequestParam(defaultValue = "nl-BE")
             String language
     ){
 
-
-
-        return wbgtService.getWbgtData(wbgtParameter)
+        return wbgtService.getWbgtData(wbgtParameter,language)
                 .orElseThrow(() -> new WeatherNotFoundException(
                 "Geen weergegevens gevonden voor stad: " + wbgtParameter.city()
         ));
