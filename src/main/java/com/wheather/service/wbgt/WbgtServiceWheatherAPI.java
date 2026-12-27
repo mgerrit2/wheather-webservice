@@ -99,19 +99,14 @@ public class WbgtServiceWheatherAPI implements WbgtServiceInterface {
                     + (0.3 * luchtTemperatuur);
         }
 
-        // test waardes
-        //resultCalculation= 33;
-
-        String city = result.map(CurrentWeatherResponse::location).map(CurrentWeatherResponse.LocationDto::name).orElse("");
-
-        //log.debug("Calculated thermal index for [{}] - Value: {}°C", city, resultCalculation);
-
         Locale locale = resolveLocale(language);
         RiskTier tier = resolveTier(resultCalculation);
 
-        String keyPrefix = "wbgt." + tier.key;
-        log.info("MessageSource={}, locale={}, keyPrefix={}",
-                messageSource.getClass().getName(), locale, keyPrefix);
+        if(log.isDebugEnabled()) {
+            String keyPrefix = "wbgt." + tier.key;
+            log.info("MessageSource={}, locale={}, keyPrefix={}",
+                    messageSource.getClass().getName(), locale, keyPrefix);
+        }
 
         return Optional.of(WbgtResonse.builder()
                 .temperature(resultCalculation)
