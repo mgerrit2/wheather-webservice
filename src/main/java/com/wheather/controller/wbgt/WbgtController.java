@@ -11,6 +11,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Pattern;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.http.HttpStatus;
@@ -88,6 +89,7 @@ public class WbgtController {
             WbgtParameterDTO wbgtParameter,
             // en-US
             @RequestParam(defaultValue = "nl-BE")
+            @Pattern(regexp = "^(nl-BE|en(-US|-GB)?|fr-BE)$", message = "Unsupported language tag")
             String language
     ){
 
