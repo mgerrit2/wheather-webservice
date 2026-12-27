@@ -83,12 +83,12 @@ class WheatherControllerTest {
 
     @Test
     void calculateWbgtReturnsBadRequestWhenCityFailsPatternValidation() throws Exception {
-        mockMvc.perform(get("/api/v1/wheatherdata/")
+        mockMvc.perform(get("/api/v1/wheatherdata")
                         .queryParam("city", "12345")
                         .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .accept(MediaType.APPLICATION_JSON))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isBadRequest());
 
         verifyNoInteractions(wheatherAPInterface);
     }
