@@ -99,103 +99,13 @@ public class WbgtServiceWheatherAPI implements WbgtServiceInterface {
                     + (0.3 * luchtTemperatuur);
         }
 
+        // test waardes
+        //resultCalculation= 33;
+
         String city = result.map(CurrentWeatherResponse::location).map(CurrentWeatherResponse.LocationDto::name).orElse("");
 
-        log.debug("Calculated thermal index for [{}] - Value: {}°C", city, resultCalculation);
+        //log.debug("Calculated thermal index for [{}] - Value: {}°C", city, resultCalculation);
 
-
-        // calculate type of work
-        /*
-        if(resultCalculation < 25.5){
-            return Optional.ofNullable(WbgtResonse.builder()
-                    .temperature(resultCalculation)
-                    .type_of_work("Light Work;Moderate Work;Heavy Work")
-                    .risk_assessment("no Threat")
-                    .flag_color("green")
-                    .Operational_Action_Plan("""
-                            Normal operations.
-                            """)
-                    .build());
-
-        } else if(resultCalculation >=25.5 && resultCalculation <= 27.7){
-
-            return Optional.ofNullable(WbgtResonse.builder()
-                    .temperature(resultCalculation)
-                    .risk_assessment("Low Threat")
-                    .type_of_work("Light Work;Moderate Work;Heavy Work:50 min work / 10 min rest")
-                    .flag_color("white")
-                    .Operational_Action_Plan("""
-                            Normal operations. 
-                            Provide at least 3 separate hydration breaks per hour.
-                            """)
-                    .build());
-
-        } else if(resultCalculation >=27.8 && resultCalculation <= 29.4) {
-            return Optional.ofNullable(WbgtResonse.builder()
-                    .temperature(resultCalculation)
-                    .type_of_work("""
-                            Light Work;Moderate Work:50 min work / 10 min rest;Heavy Work:30 min work / 30 min rest
-                            """)
-                    .risk_assessment("Moderate Threat")
-                    .flag_color("orange")
-                    .Operational_Action_Plan("""
-                            Discretion advised for unacclimatized personnel. 
-                            Ensure mandatory water breaks every 20 minutes.
-                            """)
-                    .build());
-
-        } else if(resultCalculation >=29.5 && resultCalculation <= 31) {
-            return Optional.ofNullable(WbgtResonse.builder()
-                    .temperature(resultCalculation)
-                    .type_of_work("""
-                            Light Work;Moderate Work:30 min work / 30 min rest;Heavy Work:0 min work / 40 min rest
-                            """)
-                    .risk_assessment("High Threat")
-                    .flag_color("rood")
-                    .Operational_Action_Plan("""
-                         Limit intense training sessions to 2 hours maximum. 
-                         Remove heavy armor/unnecessary outerwear.
-                            """)
-                    .build());
-        } else if(resultCalculation >=31 && resultCalculation <= 32.2) {
-            return Optional.ofNullable(WbgtResonse.builder()
-                    .temperature(resultCalculation)
-                    .type_of_work("""
-                            Light Work:30 min work / 30 min rest;
-                            Moderate Work:20 min work / 40 min rest / 30 min rest;
-                            Heavy Work:Halt non-essential operations
-                            """)
-                    .risk_assessment("Severe Threat")
-                    .flag_color(FLAG_COLOR_BLACK)
-                    .Operational_Action_Plan("""
-                       Restrict strenuous activity to 1 hour maximum. 
-                       All unacclimatized activities must cease entirely.ust cease entirely.
-                            """)
-                    .build());
-        } else if(resultCalculation >32.2) {
-            return Optional.ofNullable(WbgtResonse.builder()
-                    .temperature(resultCalculation)
-                    .type_of_work("""
-                            Cancel all outdoor physical tasks and sports.
-                            """)
-                    .risk_assessment("Extreme Threat")
-                    .flag_color(FLAG_COLOR_BLACK)
-                    .Operational_Action_Plan("""
-                       Cancel all outdoor physical tasks and sports.
-                            """)
-                    .build());
-        }
-
-        // 4. Safe operational catch-all for any extreme conditions exceeding 32.2°C
-        return Optional.ofNullable(WbgtResonse.builder()
-                .temperature(resultCalculation)
-                .type_of_work("Cancel all outdoor physical tasks and sports.")
-                .risk_assessment("Extreme Threat")
-                .flag_color(FLAG_COLOR_BLACK)
-                .Operational_Action_Plan("Cancel all outdoor physical tasks and sports.")
-                .build());
-
-         */
         Locale locale = resolveLocale(language);
         RiskTier tier = resolveTier(resultCalculation);
 
