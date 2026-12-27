@@ -87,7 +87,6 @@ public class WbgtController {
             @Valid
             @RequestBody
             WbgtParameterDTO wbgtParameter,
-            // en-US
             @RequestParam(defaultValue = "nl-BE")
             @Pattern(regexp = "^(nl-BE|en(-US|-GB)?|fr-BE)$", message = "Unsupported language tag")
             String language
