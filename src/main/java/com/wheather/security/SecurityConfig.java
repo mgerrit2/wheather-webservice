@@ -56,7 +56,8 @@ public class SecurityConfig {
         configuration.setAllowedOrigins(Arrays.asList(
                 "http://localhost:8080",
                 "http://localhost:4200",
-                "https://wheather-webservice.onrender.com"
+                "http://localhost:10000",
+                "https://wheather-ui.onrender.com"
         ));
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
 
