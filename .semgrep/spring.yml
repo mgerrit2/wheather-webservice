@@ -1,37 +1,4 @@
 rules:
-  - id: spring-actuator-wildcard-exposure
-    message: >
-      Spring Boot Actuator exposes all web endpoints (*). Restrict exposure to
-      only health/info (or protect behind auth and an internal management port).
-    severity: WARNING
-    languages: [yaml]
-    paths:
-      include:
-        - "**/application*.yml"
-        - "**/application*.yaml"
-    pattern-either:
-      - pattern: |
-          management:
-            ...
-            endpoints:
-              ...
-              web:
-                ...
-                exposure:
-                  ...
-                  include: "*"
-      - pattern: |
-          management:
-            ...
-            endpoints:
-              ...
-              web:
-                ...
-                exposure:
-                  ...
-                  include:
-                    - "*"
-
   - id: spring-cors-allow-all-origins
     message: >
       Avoid wildcard CORS origins (*) with credentials or broad APIs; restrict
@@ -39,7 +6,7 @@ rules:
     severity: WARNING
     languages: [java]
     pattern-either:
-      - pattern: "@CrossOrigin(origins = \"*\")"
+      - pattern: '@CrossOrigin(origins = "*")'
       - pattern: $CFG.allowedOrigins("*")
       - pattern: $CFG.allowedOriginPatterns("*")
 
@@ -65,16 +32,19 @@ rules:
     severity: ERROR
     languages: [java]
     pattern: new ObjectInputStream(...)
-               - id: spring-actuator-wildcard-exposure-properties
-               message: >
-                 Spring Boot Actuator exposes all web endpoints (*) in properties config.
-                 Restrict management.endpoints.web.exposure.include to only health/info
-                 (or protect behind auth and an internal management port).
-               severity: WARNING
-               languages: [ generic ]
-               paths:
-                 include:
-                   - "**/application*.properties"
-                   - "**/application*.yml"
-                   - "**/application*.yaml"
-               pattern-regex: "(?im)^\\s*management\\.endpoints\\.web\\.exposure\\.include\\s*[:=]\\s*\\*?\\s*\\*\\s*$"
+
+  - id: spring-actuator-wildcard-exposure-properties
+    message: >
+      Spring Boot Actuator exposes all web endpoints (*) in properties config.
+      Restrict management.endpoints.web.exposure.include to only health/info
+      (or protect behind auth and an internal management port).
+    severity: WARNING
+    languages: [generic]
+    paths:
+      include:
+        - "**/application*.properties"
+    pattern-regex: "(?im)^[ \\t]*management\\.endpoints\\.web\\.exposure\\.include[ \\t]*[:=][ \\t]*\\*[ \\t]*$"
+    metadata:
+      category: security
+      technology:
+        - spring

@@ -6,7 +6,7 @@ rules:
     languages: [java]
     pattern-either:
       - pattern: Jwts.parser().parse($TOKEN)
-      - pattern-regex: (?i)"alg"\s*:\s*"none"
+      - pattern-regex: '(?i)"alg"\s*:\s*"none"'
 
   - id: java-weak-cipher-ecb
     message: >
@@ -33,20 +33,28 @@ rules:
       Sanitize or strip CR/LF characters before writing untrusted input to logs.
     severity: INFO
     languages: [java]
-    pattern-either:
-      - pattern: $LOG.info("..." + $INPUT, ...)
-      - pattern: $LOG.warn("..." + $INPUT, ...)
-      - pattern: $LOG.error("..." + $INPUT, ...)
+    patterns:
+      - pattern-either:
+          - pattern: $LOG.info($MSG + $INPUT)
+          - pattern: $LOG.info($MSG + $INPUT, $ARG)
+          - pattern: $LOG.warn($MSG + $INPUT)
+          - pattern: $LOG.warn($MSG + $INPUT, $ARG)
+          - pattern: $LOG.error($MSG + $INPUT)
+          - pattern: $LOG.error($MSG + $INPUT, $ARG)
+      - metavariable-regex:
+          metavariable: $MSG
+          regex: '^".*"$'
+
   - id: spring-actuator-wildcard-exposure-properties
-      message: >
-        Spring Boot Actuator exposes all web endpoints (*) in properties config.
-        Restrict management.endpoints.web.exposure.include to only health/info
-        (or protect behind auth and an internal management port).
-      severity: WARNING
-      languages: [generic]
-      paths:
-        include:
-          - "**/application*.properties"
-          - "**/application*.yml"
-          - "**/application*.yaml"
-      pattern-regex: "(?im)^\\s*management\\.endpoints\\.web\\.exposure\\.include\\s*[:=]\\s*\\*?\\s*\\*\\s*$"
+    message: >
+      Spring Boot Actuator exposes all web endpoints (*) in properties config.
+      Restrict management.endpoints.web.exposure.include to only health/info
+      (or protect behind auth and an internal management port).
+    severity: WARNING
+    languages: [generic]
+    paths:
+      include:
+        - "**/application*.properties"
+        - "**/application*.yml"
+        - "**/application*.yaml"
+    pattern-regex: "(?im)^\\s*management\\.endpoints\\.web\\.exposure\\.include\\s*[:=]\\s*\\*?\\s*\\*\\s*$"
