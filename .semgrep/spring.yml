@@ -1,0 +1,80 @@
+rules:
+  - id: spring-actuator-wildcard-exposure
+    message: >
+      Spring Boot Actuator exposes all web endpoints (*). Restrict exposure to
+      only health/info (or protect behind auth and an internal management port).
+    severity: WARNING
+    languages: [yaml]
+    paths:
+      include:
+        - "**/application*.yml"
+        - "**/application*.yaml"
+    pattern-either:
+      - pattern: |
+          management:
+            ...
+            endpoints:
+              ...
+              web:
+                ...
+                exposure:
+                  ...
+                  include: "*"
+      - pattern: |
+          management:
+            ...
+            endpoints:
+              ...
+              web:
+                ...
+                exposure:
+                  ...
+                  include:
+                    - "*"
+
+  - id: spring-cors-allow-all-origins
+    message: >
+      Avoid wildcard CORS origins (*) with credentials or broad APIs; restrict
+      allowed origins to explicit wheather-ui hosts.
+    severity: WARNING
+    languages: [java]
+    pattern-either:
+      - pattern: "@CrossOrigin(origins = \"*\")"
+      - pattern: $CFG.allowedOrigins("*")
+      - pattern: $CFG.allowedOriginPatterns("*")
+
+  - id: spring-sql-string-concat
+    message: >
+      Potential SQL injection via string concatenation in query execution.
+      Use parameterized queries or named parameters.
+    severity: ERROR
+    languages: [java]
+    patterns:
+      - pattern-either:
+          - pattern: $JDBC.query($SQL + $X, ...)
+          - pattern: $JDBC.update($SQL + $X, ...)
+          - pattern: $EM.createNativeQuery($SQL + $X)
+      - metavariable-regex:
+          metavariable: $SQL
+          regex: "(?i).*(select|insert|update|delete|from|where).*"
+
+  - id: java-unsafe-deserialization
+    message: >
+      ObjectInputStream deserialization can lead to RCE if untrusted data
+      reaches it. Validate types or avoid native Java serialization.
+    severity: ERROR
+    languages: [java]
+    pattern: new ObjectInputStream(...)
+               - id: spring-actuator-wildcard-exposure-properties
+               message: >
+                 Spring Boot Actuator exposes all web endpoints (*) in properties config.
+                 Restrict management.endpoints.web.exposure.include to only health/info
+                 (or protect behind auth and an internal management port).
+               severity: WARNING
+               languages: [ generic ]
+               paths:
+                 include:
+                   - "**/application*.properties"
+                   - "**/application*.yml"
+                   - "**/application*.yaml"
+               pattern-regex: "(?im)^\\s*management\\.endpoints\\.web\\.exposure\\.include\\s*[:=]\\s*\\*?\\s*\\*\\s*$"

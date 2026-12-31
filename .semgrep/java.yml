@@ -1,0 +1,52 @@
+rules:
+  - id: java-jwt-none-algorithm
+    message: >
+      Avoid JWT algorithms set to "none" or unverified token parsing.
+    severity: ERROR
+    languages: [java]
+    pattern-either:
+      - pattern: Jwts.parser().parse($TOKEN)
+      - pattern-regex: (?i)"alg"\s*:\s*"none"
+
+  - id: java-weak-cipher-ecb
+    message: >
+      Avoid ECB mode or weak cipher suites; prefer AEAD modes such as AES/GCM.
+    severity: WARNING
+    languages: [java]
+    pattern-either:
+      - pattern: Cipher.getInstance("DES...")
+      - pattern: Cipher.getInstance("...ECB...")
+
+  - id: java-path-traversal-file
+    message: >
+      Validate and canonicalize file paths before opening Path/File handles
+      from external input.
+    severity: WARNING
+    languages: [java]
+    pattern-either:
+      - pattern: Path.of($BASE, $USER_INPUT)
+      - pattern: Paths.get($BASE, $USER_INPUT)
+      - pattern: new File($BASE, $USER_INPUT)
+
+  - id: java-log-crlf-injection
+    message: >
+      Sanitize or strip CR/LF characters before writing untrusted input to logs.
+    severity: INFO
+    languages: [java]
+    pattern-either:
+      - pattern: $LOG.info("..." + $INPUT, ...)
+      - pattern: $LOG.warn("..." + $INPUT, ...)
+      - pattern: $LOG.error("..." + $INPUT, ...)
+  - id: spring-actuator-wildcard-exposure-properties
+      message: >
+        Spring Boot Actuator exposes all web endpoints (*) in properties config.
+        Restrict management.endpoints.web.exposure.include to only health/info
+        (or protect behind auth and an internal management port).
+      severity: WARNING
+      languages: [generic]
+      paths:
+        include:
+          - "**/application*.properties"
+          - "**/application*.yml"
+          - "**/application*.yaml"
+      pattern-regex: "(?im)^\\s*management\\.endpoints\\.web\\.exposure\\.include\\s*[:=]\\s*\\*?\\s*\\*\\s*$"
