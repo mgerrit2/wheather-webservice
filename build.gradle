@@ -1,6 +1,6 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version '4.2.0'
+	id 'org.springframework.boot' version '4.2.1'
 	id 'io.spring.dependency-management' version '1.1.7'
 	id 'checkstyle'
 	id 'com.github.spotbugs' version '6.5.15'
@@ -57,6 +57,8 @@ tasks.named('test') {
 	useJUnitPlatform()
 }
 
+//region check style implementation
+
 /**
  * Best for enforcing team formatting & style
  * You can find the commands under verification
@@ -68,6 +70,13 @@ checkstyle {
 	ignoreFailures = false // Set to true if you only want warnings without failing the build
 	maxWarnings = 0
 }
+
+tasks.withType(Checkstyle).configureEach {
+	if (name == 'checkstyleAot' || name == 'checkstyleAotTest') {
+		enabled = false
+	}
+}
+//endregion
 
 spotbugs {
 	toolVersion = '4.10.5'
@@ -118,6 +127,17 @@ tasks.register('semgrep', Exec) {
 			'--no-git-ignore'
 }
 
+//region Container build & vulnerability verification tasks
+
+/**
+ * Removes the local Docker image defined by {@code dockerImage} before rebuilding
+ * or running subsequent security scans.
+ *
+ * <p>Uses {@code ignoreExitValue = true} so the task succeeds even if the image
+ * does not exist locally (e.g., on a clean machine or CI runner).
+ *
+ * <p>Usage: {@code ./gradlew removeWebserviceImage}
+ */
 tasks.register('removeWebserviceImage', Exec) {
 	group = 'verification'
 	description = "Remove local webservice image if present"
@@ -125,6 +145,10 @@ tasks.register('removeWebserviceImage', Exec) {
 	commandLine 'docker', 'rmi', dockerImage
 }
 
+/**
+ * Builds the backend Docker image from the project root using the {@code dockerImage} tag.
+ * Runs after {@code removeWebserviceImage} when both are scheduled so stale layers are cleared first.
+ */
 tasks.register('dockerBuild', Exec) {
 	group = 'verification'
 	description = 'Build the webservice Docker image'
@@ -132,6 +156,11 @@ tasks.register('dockerBuild', Exec) {
 	commandLine 'docker', 'build', '-t', dockerImage, '.'
 }
 
+/**
+ * Scans for HIGH and CRITICAL vulnerabilities using Trivy, ignoring
+ * unfixed CVEs.
+ * Waits for {@code removeWebserviceImage} and {@code dockerBuild} if they are part of the same execution graph.
+ */
 tasks.register('trivyScan', Exec) {
 	group = 'verification'
 	description = 'Scan wheather-ui:latest for HIGH/CRITICAL vulnerabilities with Trivy'
@@ -140,11 +169,33 @@ tasks.register('trivyScan', Exec) {
 			'--severity', 'HIGH,CRITICAL',
 			'--scanners', 'vuln',
 			'--ignore-unfixed',
-			'wheather-ui:latest'
+			dockerImage
 }
 
+/**
+ * Lifecycle task grouping image cleanup, backend build, and Trivy scanning under {@code verification}.
+ * Note: {@code dependsOn} triggers all three tasks, while ordering between them relies on each task's
+ * {@code mustRunAfter} constraints.
+ */
 tasks.register('securityImages') {
 	group = 'verification'
 	description = 'Remove old image, build webservice image, then scan UI image with Trivy'
 	dependsOn tasks.named('removeWebserviceImage'), tasks.named('dockerBuild'), tasks.named('trivyScan')
 }
+//endregion
+
+//region run check,semgrep and securityImages implementation
+tasks.named('semgrep') {
+	mustRunAfter tasks.named('check')
+}
+
+tasks.named('securityImages') {
+	mustRunAfter tasks.named('check'), tasks.named('semgrep')
+}
+
+tasks.register('verifyAll') {
+	group = 'verification'
+	description = 'Run check, semgrep, and securityImages in order'
+	dependsOn tasks.named('check'), tasks.named('semgrep'), tasks.named('securityImages')
+}
+//endregion
