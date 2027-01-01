@@ -11,6 +11,9 @@ plugins {
 group = 'com.wheather'
 version = '0.0.1-SNAPSHOT'
 
+def dockerImage = 'wheather-webservice:latest'
+
+
 java {
 	toolchain {
 		languageVersion = JavaLanguageVersion.of(25)
@@ -101,4 +104,47 @@ pmd {
 	ruleSets = []
 	ruleSetFiles = files('config/pmd/ruleset.xml')
 	ignoreFailures = false
+}
+
+tasks.register('semgrep', Exec) {
+	group = 'verification'
+	description = 'Run Semgrep security scans using local rules'
+	commandLine 'semgrep', 'scan',
+			'--config', '.semgrep/secrets.yml',
+			'--config', '.semgrep/java.yml',
+			'--config', '.semgrep/spring.yml',
+			'--exclude', 'build/',
+			'--exclude', 'out/',
+			'--no-git-ignore'
+}
+
+tasks.register('removeWebserviceImage', Exec) {
+	group = 'verification'
+	description = "Remove local webservice image if present"
+	ignoreExitValue = true
+	commandLine 'docker', 'rmi', dockerImage
+}
+
+tasks.register('dockerBuild', Exec) {
+	group = 'verification'
+	description = 'Build the webservice Docker image'
+	mustRunAfter tasks.named('removeWebserviceImage')
+	commandLine 'docker', 'build', '-t', dockerImage, '.'
+}
+
+tasks.register('trivyScan', Exec) {
+	group = 'verification'
+	description = 'Scan wheather-ui:latest for HIGH/CRITICAL vulnerabilities with Trivy'
+	mustRunAfter tasks.named('removeWebserviceImage'), tasks.named('dockerBuild')
+	commandLine 'trivy', 'image',
+			'--severity', 'HIGH,CRITICAL',
+			'--scanners', 'vuln',
+			'--ignore-unfixed',
+			'wheather-ui:latest'
+}
+
+tasks.register('securityImages') {
+	group = 'verification'
+	description = 'Remove old image, build webservice image, then scan UI image with Trivy'
+	dependsOn tasks.named('removeWebserviceImage'), tasks.named('dockerBuild'), tasks.named('trivyScan')
 }
